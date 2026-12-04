@@ -1,0 +1,1194 @@
+/*
+ * Principles page: a layout reminiscent of the refactoring.guru catalog (sidebar with a tree menu,
+ * the group wheel, picture tiles, sections with icons), with its own poster memes.
+ */
+
+.ps-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.guru {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  gap: 36px;
+  align-items: start;
+  padding-bottom: 48px;
+  scroll-margin-top: 12px;
+}
+
+.guru-main {
+  min-width: 0;
+}
+
+.guru-main.swap > * {
+  animation: guru-in 0.3s ease-out;
+}
+
+@keyframes guru-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* ---------- sidebar: paper card, groups with the wheel's numbered badges ---------- */
+
+.side {
+  position: sticky;
+  top: 14px;
+  max-height: calc(100vh - 28px);
+  overflow: auto;
+  background: var(--card);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: var(--r-card);
+  box-shadow: var(--sh-card);
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+
+.side-toggle {
+  display: none;
+}
+
+.side-body {
+  padding: 14px 10px 16px;
+}
+
+.side-brand {
+  margin: 0 0 8px;
+  padding: 2px 8px 10px;
+  border-bottom: 2px dashed var(--line);
+  font: 800 23px/1.1 var(--font-head);
+}
+
+.side-brand .hl {
+  --c: var(--purple-l);
+}
+
+.side-tree,
+.side-tree ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.side-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px;
+  border-radius: 8px 5px 9px 6px;
+  color: var(--ink);
+  text-decoration: none;
+  font: 700 16px/1.25 var(--font-head);
+}
+
+.side-link:hover {
+  background: var(--hover);
+  text-decoration: none;
+}
+
+.side-link:focus-visible {
+  outline: 2.5px dashed var(--ink);
+  outline-offset: -2px;
+}
+
+.side-top {
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.side-top[aria-current="page"] {
+  background: color-mix(in srgb, var(--purple-l) 55%, transparent);
+}
+
+.side-icon {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+}
+
+.side-group {
+  margin-top: 10px;
+}
+
+.side-group-link {
+  color: var(--g);
+  font-size: 16.5px;
+  font-weight: 800;
+}
+
+/* the same colored number badge as on the wheel ring and the boxes */
+.side-num {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  flex: none;
+  border-radius: 6px;
+  background: var(--g);
+  color: #fff;
+  font: 800 14px/1 var(--font-head);
+}
+
+.side-group ul {
+  margin: 2px 0 0 19px;
+  padding-left: 8px;
+  border-left: 2px dashed color-mix(in srgb, var(--g) 45%, transparent);
+  transition: border-color 0.25s;
+}
+
+/* while scrolling: the group you are currently at */
+.side-group-link {
+  transition: background-color 0.25s;
+}
+
+.side-group.is-current > .side-group-link {
+  background: color-mix(in srgb, var(--g) 18%, transparent);
+}
+
+.side-group.is-current > ul {
+  border-left-style: solid;
+  border-left-color: var(--g);
+}
+
+.side-item {
+  padding-block: 2px;
+  color: var(--ink-soft);
+  font: 400 17.5px/1.2 var(--font-hand);
+}
+
+.side-item:hover {
+  color: var(--ink);
+}
+
+/* the active principle: highlighter in the group's color, with an arrow before it */
+.side-item[aria-current="page"] {
+  background: color-mix(in srgb, var(--g) 22%, transparent);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.side-item[aria-current="page"]::before {
+  content: "→";
+  margin-right: -3px;
+  color: var(--g);
+  font-family: var(--font-head);
+  font-weight: 800;
+}
+
+/* ---------- shared: title, breadcrumbs, sections ---------- */
+
+.crumbs {
+  margin: 0 0 6px;
+  color: var(--ink-faint);
+  font: 600 15px/1.3 var(--font-head);
+}
+
+.crumbs a {
+  color: var(--ink-soft);
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+
+.a-title {
+  margin: 0;
+  font: 800 clamp(40px, 5.6vw, 66px)/1.04 var(--font-head);
+  letter-spacing: -0.01em;
+}
+
+.a-title:focus {
+  outline: none;
+}
+
+.aka {
+  margin: 8px 0 0;
+  color: var(--ink-soft);
+  font-size: 18px;
+}
+
+.aka strong {
+  color: var(--ink);
+  font: 800 15px var(--font-head);
+}
+
+.a-sec {
+  margin-top: 34px;
+}
+
+.a-sec > p,
+.a-sec li {
+  max-width: 68ch;
+}
+
+.a-sec > p {
+  margin: 0 0 12px;
+}
+
+.a-h {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 12px;
+  font: 800 27px/1.15 var(--font-head);
+}
+
+.a-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex: none;
+  border: 2px solid var(--ink);
+  border-radius: 50% 46% 52% 44%;
+  background: var(--c);
+}
+
+.gicon {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.intent {
+  color: var(--indigo);
+  font-size: 22px;
+  line-height: 1.38;
+}
+
+/* ---------- poster meme: black frame, image, large serif title, one sentence ---------- */
+
+.poster-fig {
+  margin: 22px 0 6px;
+}
+
+.poster {
+  width: min(100%, 520px);
+  margin-inline: auto;
+  padding: 6.5% 7.5% 5%;
+  background: #0f110e;
+  border-radius: 3px;
+  box-shadow: var(--sh-card), 0 0 0 2px var(--ink);
+  color: #ece8df;
+  text-align: center;
+}
+
+.poster-frame {
+  border: 2px solid #d9d5cc;
+  box-shadow: 0 0 0 3px #0f110e, 0 0 0 4px #4a4842;
+}
+
+.poster-pic {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+}
+
+.poster-title {
+  margin: 0.55em 4% 0;
+  padding-bottom: 0.12em;
+  border-bottom: 1px solid #8d887d;
+  color: #e7e2f0;
+  font-family: "Times New Roman", Times, "Liberation Serif", Georgia, serif;
+  font-size: clamp(30px, 6vw, 50px);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.poster-title.is-long {
+  font-size: clamp(22px, 4.2vw, 36px);
+}
+
+.poster-cap {
+  margin: 0.6em 0 0;
+  color: #e2ded5;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  font-size: clamp(13.5px, 1.7vw, 16px);
+  line-height: 1.35;
+}
+
+/* ---------- problem / solution: code with little faces ---------- */
+
+.prow {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  align-items: start;
+  gap: 8px;
+  max-width: 760px;
+  padding: 8px;
+  border: 2px solid var(--ink);
+  border-radius: var(--r-card);
+}
+
+.prow-bad {
+  background: #fff0f0;
+}
+
+.prow-good {
+  background: #effbef;
+}
+
+.prow .code {
+  margin: 0;
+}
+
+.prow .code pre {
+  font-size: 13.5px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* the copy button is on the label row, so it doesn't cover the code */
+.prow .copy {
+  top: -3px;
+  right: 0;
+  padding: 2px 8px;
+}
+
+.prow-bad .code-label {
+  color: #c92a2a;
+}
+
+.prow-good .code-label {
+  color: var(--green);
+}
+
+.face {
+  width: 44px;
+  height: 44px;
+  margin-top: 16px;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.face-nope circle {
+  fill: #ffd6d6;
+}
+
+.face-yep circle {
+  fill: var(--green-l);
+}
+
+.face-yep .mouth {
+  fill: #fff;
+}
+
+/* ---------- analogy, when, pros/cons, relations ---------- */
+
+.a-sec > p.analogy {
+  max-width: 64ch;
+  padding: 12px 16px;
+  border: 2px dashed var(--ink-faint);
+  border-radius: var(--r-small);
+  background: var(--card);
+  font-size: 20px;
+}
+
+.when,
+.pc-list {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+}
+
+.when li,
+.pc-list li {
+  position: relative;
+  padding-left: 30px;
+}
+
+.when li::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 0.18em;
+  width: 15px;
+  height: 21px;
+  background: var(--yellow-m);
+  clip-path: polygon(62% 0, 8% 58%, 44% 58%, 32% 100%, 92% 38%, 56% 38%);
+}
+
+.a-sec > p.watch {
+  padding: 8px 12px;
+  border-left: 4px solid var(--a);
+  background: color-mix(in srgb, var(--c) 45%, transparent);
+  font-size: 18px;
+}
+
+.watch strong {
+  font-family: var(--font-head);
+}
+
+.pc {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 30px;
+  max-width: 800px;
+}
+
+.pc h4 {
+  margin: 0 0 8px;
+  font: 800 17px/1.2 var(--font-head);
+}
+
+.pros h4 {
+  color: var(--green);
+}
+
+.cons h4 {
+  color: #c92a2a;
+}
+
+.pc-list li::before {
+  position: absolute;
+  left: 4px;
+  top: -0.05em;
+  font: 800 21px/1.2 var(--font-head);
+}
+
+.pros li::before {
+  content: "✓";
+  color: var(--green);
+}
+
+.cons li::before {
+  content: "✗";
+  color: #c92a2a;
+}
+
+.rel {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-left: 22px;
+}
+
+.rel-link {
+  font-family: var(--font-head);
+  font-weight: 800;
+  text-decoration: underline 2.5px dotted var(--a);
+  text-underline-offset: 4px;
+}
+
+.rel-link:hover {
+  background: var(--c);
+}
+
+.pn {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  max-width: 800px;
+  margin-top: 44px;
+}
+
+.pn-link {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: 12px 16px;
+  border: 2.5px solid var(--ink);
+  border-radius: var(--r-btn);
+  background: var(--card);
+  box-shadow: var(--sh-ink);
+  text-decoration: none;
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.pn-link:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: var(--sh-ink-hover);
+  background: var(--c);
+  text-decoration: none;
+}
+
+.pn-next {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.pn-link small {
+  color: var(--ink-faint);
+  font: 700 14px/1.2 var(--font-head);
+}
+
+.pn-link strong {
+  font: 800 22px/1.15 var(--font-head);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- catalog top: the wheel, modeled on ByteByteGo-style infographics ---------- */
+
+.wheel-hero {
+  padding-bottom: 34px;
+}
+
+.wheel-hero[hidden] {
+  display: none;
+}
+
+/* on wide screens: numbered boxes on the left and right, the wheel in the middle */
+.wheel-block {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 420px) minmax(0, 1fr);
+  align-items: center;
+  gap: 24px 36px;
+}
+
+.wheel-box {
+  position: relative;
+  z-index: 1;
+}
+
+.wheel-links {
+  position: absolute;
+  z-index: 2; /* above the wheel, so the arrowhead never dips under the slice */
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.wl-path {
+  fill: none;
+  stroke-width: 2;
+  stroke-dasharray: 6 5;
+  stroke-linecap: round;
+}
+
+.callouts {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 26px;
+}
+
+.callouts-left {
+  justify-items: end;
+}
+
+.callout {
+  --arc: calc((1 - var(--off, 1)) * 72px);
+  width: min(100%, 270px);
+}
+
+/* arranged in an arc: the boxes near the top and bottom of the wheel slide in over and under it */
+.callouts-left .callout {
+  transform: translateX(var(--arc));
+}
+
+.callouts-right .callout {
+  transform: translateX(calc(-1 * var(--arc)));
+}
+
+.co-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.co-num {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: 7px;
+  background: var(--g);
+  color: #fff;
+  font: 800 18px/1 var(--font-head);
+}
+
+.co-title {
+  margin: 0;
+  color: var(--g);
+  font: 800 19px/1.15 var(--font-head);
+}
+
+.co-title a {
+  text-decoration: none;
+}
+
+.co-title a:hover {
+  text-decoration: underline;
+}
+
+.co-box {
+  display: grid;
+  gap: 1px;
+  margin: 0;
+  padding: 8px 12px;
+  border: 2px dashed var(--g);
+  border-radius: 10px;
+  background: var(--card);
+  list-style: none;
+  font-size: 16.5px;
+  line-height: 1.3;
+}
+
+.co-box li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  break-inside: avoid;
+}
+
+/* longer lists in two columns, so the boxes don't extend beyond the wheel */
+.co-box.is-long {
+  display: block;
+  columns: 2;
+  column-gap: 14px;
+}
+
+.co-box li::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--g);
+  transform: translateY(-2px);
+}
+
+.co-box a {
+  text-decoration: none;
+}
+
+.co-box a:hover,
+.co-box a:focus-visible {
+  color: var(--g);
+  text-decoration: underline;
+}
+
+/* the wheel: white dividers, a darker inner ring with the group icons on it */
+.wheel svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.slices {
+  transform-origin: 0 0;
+  animation: wheel-in 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes wheel-in {
+  from {
+    transform: rotate(-50deg) scale(0.85);
+    opacity: 0;
+  }
+}
+
+.slice {
+  cursor: pointer;
+  outline: none;
+}
+
+.slice path {
+  stroke: var(--paper);
+  stroke-width: 4;
+  stroke-linejoin: round;
+  transition: filter 0.2s;
+}
+
+.slice .s-out {
+  fill: var(--slice);
+}
+
+.slice .s-in {
+  fill: var(--inner);
+}
+
+/* the number on the slice's edge: the same badge as next to the box */
+.slice .s-badge rect {
+  fill: var(--g);
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+
+.slice .s-badge text {
+  fill: #fff;
+  font: 800 18px var(--font-head);
+  stroke: none;
+}
+
+/* the wheel's outline and offset shadow, like on the page's cards */
+.wf-ring {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+
+.wf-shadow {
+  fill: var(--ink);
+  opacity: 0.85;
+}
+
+.slice:hover .slice-g,
+.slice:focus-visible .slice-g,
+.slice.is-active .slice-g {
+  transform: translate(var(--dx), var(--dy));
+}
+
+.slice:hover path,
+.slice:focus-visible path {
+  filter: brightness(1.08) saturate(1.1);
+}
+
+.slice:focus-visible .s-out {
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+
+.slice text {
+  fill: #fff;
+  font-family: var(--font-head);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  paint-order: stroke;
+  stroke: rgba(0, 0, 0, 0.22);
+  stroke-width: 2.4px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.slice text.is-dark {
+  fill: #3a2a00;
+  stroke: rgba(255, 255, 255, 0.35);
+}
+
+/* the group number on the inner ring, in the color of the numbered boxes */
+.ring-icon {
+  pointer-events: none;
+  transition: opacity 0.25s;
+}
+
+.ring-icon circle {
+  fill: #fff;
+  stroke: var(--g);
+  stroke-width: 2.5;
+}
+
+.ring-glyph {
+  fill: none;
+  stroke: var(--g);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.wheel-hero.has-focus .ring-icon:not(.is-focus) {
+  opacity: 0.35;
+}
+
+.center circle {
+  fill: #fff;
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+
+.center-title {
+  fill: var(--ink);
+  font: 800 18px var(--font-head);
+}
+
+.center-count {
+  fill: var(--ink-faint);
+  font: 700 13px var(--font-head);
+}
+
+/*
+ * On hover (over a slice or a name in a box): the selected slice becomes sharper and pops out,
+ * the others fade; the group's arrow lights up and "flows" toward the slice, its box and name are highlighted.
+ */
+.slice-g {
+  transition:
+    transform 0.25s cubic-bezier(0.3, 1.5, 0.5, 1),
+    opacity 0.25s,
+    filter 0.25s;
+}
+
+.wheel-hero.has-focus .slice:not(.is-focus) .slice-g {
+  opacity: 0.38;
+  filter: saturate(0.45);
+}
+
+.wheel-hero.has-focus .slice.is-focus .slice-g {
+  transform: translate(var(--dx), var(--dy));
+  filter: saturate(1.35) brightness(1.06) drop-shadow(0 3px 6px rgba(43, 42, 40, 0.35));
+}
+
+.wl-path,
+.wl-arrow {
+  transition: opacity 0.25s, stroke-width 0.25s;
+}
+
+.wheel-hero.has-focus .wl-path:not(.is-focus),
+.wheel-hero.has-focus .wl-arrow:not(.is-focus) {
+  opacity: 0.18;
+}
+
+.wl-path.is-focus {
+  stroke-width: 3.4;
+  stroke-dasharray: 8 6;
+  animation: wl-flow 0.7s linear infinite;
+}
+
+/* the dashing moves from the box toward the wheel */
+@keyframes wl-flow {
+  to {
+    stroke-dashoffset: -14;
+  }
+}
+
+.callout {
+  transition: opacity 0.25s;
+}
+
+.wheel-hero.has-focus .callout:not(.is-focus) {
+  opacity: 0.45;
+}
+
+.callout.is-focus .co-box {
+  border-style: solid;
+  box-shadow: 3px 4px 0 var(--g);
+}
+
+.co-box a.is-focus {
+  margin: 0 -5px;
+  padding: 0 5px;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--g) 18%, transparent);
+  color: var(--g);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* at medium width: the boxes are smaller but stay next to the wheel, along with the lines */
+@media (max-width: 1080px) {
+  .wheel-block {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 320px) minmax(0, 1fr);
+    gap: 18px 14px;
+  }
+
+  .callout {
+    --arc: 0px;
+    width: 100%;
+  }
+
+  .co-head {
+    gap: 7px;
+  }
+
+  .co-num {
+    width: 28px;
+    height: 28px;
+    font-size: 15px;
+  }
+
+  .co-title {
+    font-size: 16px;
+  }
+
+  .co-box {
+    padding: 6px 9px;
+    font-size: 15px;
+  }
+
+  .co-box.is-long {
+    columns: 1;
+  }
+
+  .co-box li {
+    gap: 6px;
+  }
+}
+
+/* on phones there is no room beside it: the wheel on top, the boxes below in order (1, 2, 3…), without lines */
+@media (max-width: 699px) {
+  .wheel-block {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+  }
+
+  .wheel-box {
+    order: -1;
+    flex: 1 1 100%;
+    max-width: 420px;
+    margin: 0 auto 6px;
+  }
+
+  .callouts {
+    display: contents;
+  }
+
+  .callout {
+    --arc: 0px;
+    order: var(--n);
+    flex: 1 1 220px;
+    width: auto;
+    max-width: 340px;
+  }
+
+  .wheel-links {
+    display: none;
+  }
+}
+
+/* ---------- catalog: groups with picture tiles ---------- */
+
+/* groups stacked, full width: so the tiles of two columns don't drift out of line with each other */
+.cat-groups {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 38px;
+  margin-top: 36px;
+}
+
+.cat-group {
+  scroll-margin-top: 14px;
+}
+
+.cat-group-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: var(--g);
+  font: 800 26px/1.15 var(--font-head);
+}
+
+.cat-group-title .co-num {
+  width: 34px;
+  height: 34px;
+  font-size: 18px;
+}
+
+.cat-group-count {
+  padding: 1px 9px;
+  border: 1.8px solid var(--ink);
+  border-radius: 999px;
+  color: var(--ink-soft);
+  font: 700 13px/1.4 var(--font-head);
+}
+
+.cat-group-desc {
+  margin: 6px 0 14px;
+  color: var(--ink-soft);
+  font-size: 18px;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 26px 20px;
+  margin: 0;
+  padding: 14px 4px 6px;
+  list-style: none;
+}
+
+/* picture card: straight, in the site's box style, with a felt-tip strip in the group's color on top */
+.tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 14px 9px 12px;
+  overflow: hidden;
+  border: 2px solid var(--ink);
+  border-radius: var(--r-card);
+  background: var(--card);
+  box-shadow: var(--sh-card);
+  text-decoration: none;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.tile::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 7px;
+  background: var(--g);
+}
+
+.tile:hover,
+.tile:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: 5px 7px 0 var(--shadow);
+  text-decoration: none;
+}
+
+.tile:focus-visible {
+  outline: 2.5px dashed var(--g);
+  outline-offset: 4px;
+}
+
+.tile-art {
+  display: block;
+  overflow: hidden;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--r-small);
+  background: #0f110e;
+}
+
+.tile-pic {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+}
+
+.tile-big {
+  padding: 10px 2px 0;
+  font: 800 17px/1.15 var(--font-head);
+  letter-spacing: -0.01em;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+/* the full name in ballpoint-blue handwriting under the picture */
+.tile-name {
+  padding: 2px 2px 0;
+  color: var(--indigo);
+  font: 400 16.5px/1.15 var(--font-hand);
+}
+
+/* ---------- narrower screen: the menu is a drop-down bar above the content ---------- */
+
+@media (max-width: 960px) {
+  .guru {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .side {
+    position: relative;
+    top: auto;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .side-toggle {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 12px 16px;
+    border: 0;
+    background: none;
+    color: var(--ink);
+    font: 800 18px/1.2 var(--font-head);
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .side-toggle:focus-visible {
+    outline: 2.5px dashed var(--ink);
+    outline-offset: -5px;
+    border-radius: 14px;
+  }
+
+  .side-burger {
+    width: 20px;
+    height: 15px;
+    flex: none;
+    background:
+      linear-gradient(var(--ink) 0 0) top / 100% 2.5px no-repeat,
+      linear-gradient(var(--ink) 0 0) center / 100% 2.5px no-repeat,
+      linear-gradient(var(--ink) 0 0) bottom / 100% 2.5px no-repeat;
+  }
+
+  .side-current {
+    margin-left: auto;
+    padding: 2px 12px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--purple-l) 55%, transparent);
+    font: 400 17px/1.3 var(--font-hand);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 50%;
+  }
+
+  .side-body {
+    display: none;
+    padding-top: 0;
+  }
+
+  .side.is-open .side-body {
+    display: block;
+  }
+
+  .side-brand {
+    display: none;
+  }
+
+  .side-tree {
+    columns: 2 220px;
+    column-gap: 16px;
+  }
+
+  .side-tree > li {
+    break-inside: avoid;
+  }
+}
+
+@media (max-width: 560px) {
+  .pc,
+  .pn {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pn-next {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 14px;
+  }
+
+  .tile-big {
+    font-size: 15px;
+  }
+
+  .tile-name {
+    font-size: 15px;
+  }
+
+  .a-h {
+    font-size: 23px;
+  }
+
+  .poster {
+    padding: 7% 6% 6%;
+  }
+}

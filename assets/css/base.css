@@ -1,0 +1,1021 @@
+/* Rika cheat sheets · shared styles
+ *
+ * Mood: the "left brain" is a hand-drawn grey sketch, the "right brain" a rainbow paint splash.
+ * Whatever is done or important gets colored in.
+ *
+ * Color key: --c = highlighter (light, felt-tip), --a = accent (dark, for text / checkmarks).
+ */
+
+:root {
+  --paper: #fbf8f1;
+  --paper-2: #f4efe3;
+  --card: #fffdf8;
+  --ink: #2b2a28;
+  --ink-soft: #5c5850;
+  --ink-faint: #8a8579;
+  --line: #d9d3c5;
+  --hover: #f3eee2;
+  --grid-dot: rgba(43, 42, 40, 0.075);
+  --shadow: rgba(43, 42, 40, 0.14);
+  --gray-hl: #e6e2d8;
+  --hatch: #ddd7c9;
+  --code-bg: #f6f2e8;
+  /*
+   * The site palette: the eight colors of the principles wheel. Every other color on the site comes
+   * from these: -l = light felt-tip highlight, plain = the paint itself, -d = dark, readable on paper.
+   * The same eight live in common.js (Rika.COLORS) for the pages that color things from JavaScript.
+   */
+  --orange-l: #ffc092;
+  --orange-m: #ff7a1a;
+  --orange: #c2560b;
+  --yellow-l: #ffe385;
+  --yellow-m: #ffc300;
+  --yellow: #8a6a00;
+  --green-l: #9ee4b3;
+  --green-m: #2ec45a;
+  --green: #17803a;
+  --teal-l: #91ddd6;
+  --teal-m: #12b5a6;
+  --teal: #0b7a70;
+  --blue-l: #9dcaff;
+  --blue-m: #2e8fff;
+  --blue: #1a5fb8;
+  --indigo-l: #b2abf9;
+  --indigo-m: #5b4cf0;
+  --indigo: #3a2db0;
+  --purple-l: #d4a5f5;
+  --purple-m: #a13ee8;
+  --purple: #6e1fa8;
+  --pink-l: #f8a4c9;
+  --pink-m: #f03c8c;
+  --pink: #a81e5c;
+  --red: #c92a2a;
+
+  --must: var(--yellow-m);
+  --good: var(--orange-m);
+  --rainbow: linear-gradient(90deg, #ff7a1a, #ffc300, #2ec45a, #12b5a6, #2e8fff, #5b4cf0, #a13ee8, #f03c8c);
+
+  --c: var(--yellow-l);
+  --a: #2b2a28;
+
+  /* page colors, matching the paint splashes of the title banners */
+  --principles-l: var(--purple-l);
+  --principles: var(--purple);
+  --roadmap-l: var(--green-l);
+  --roadmap: var(--green);
+  --sheets-l: var(--orange-l);
+  --sheets: var(--orange);
+  --snippets-l: var(--teal-l);
+  --snippets: var(--teal);
+  --page-l: var(--yellow-l);
+  --page: var(--ink);
+
+  /* one box language for the whole site */
+  --sh-card: 4px 5px 0 var(--shadow);
+  --sh-ink: 3px 3px 0 var(--ink);
+  --sh-ink-hover: 4px 4px 0 var(--ink);
+  --sh-ink-small: 2px 3px 0 var(--ink);
+  --sh-small: 2px 3px 0 var(--shadow);
+
+  --font-hand: "Nunito", "Segoe UI", system-ui, sans-serif;
+  --font-head: "Shantell Sans", "Segoe Print", system-ui, sans-serif;
+  --font-code: ui-monospace, "Cascadia Code", "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+
+  --r-card: 20px 8px 18px 10px / 10px 18px 8px 20px;
+  --r-btn: 14px 6px 12px 7px / 7px 12px 6px 14px;
+  --r-small: 6px 9px 5px 8px / 8px 5px 9px 6px;
+  --wrap: 1180px;
+  --gutter: 24px;
+
+  color-scheme: light;
+}
+
+/* every page highlights with its own banner color: felt-tip marks, pressed chips, the main button */
+.page-principles { --page-l: var(--principles-l); --page: var(--principles); --c: var(--page-l); }
+.page-roadmap { --page-l: var(--roadmap-l); --page: var(--roadmap); --c: var(--page-l); }
+.page-sheets { --page-l: var(--sheets-l); --page: var(--sheets); --c: var(--page-l); }
+.page-snippets { --page-l: var(--snippets-l); --page: var(--snippets); --c: var(--page-l); }
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 72px;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--paper);
+  background-image: radial-gradient(var(--grid-dot) 1px, transparent 1.3px);
+  background-size: 24px 24px;
+  color: var(--ink);
+  font-family: var(--font-hand);
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+main {
+  flex: 1;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  text-decoration-style: wavy;
+}
+
+:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 3px;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--wrap);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* ---------- felt-tip highlight ---------- */
+
+.hl {
+  --hl: color-mix(in srgb, var(--c) var(--pct, 100%), var(--gray-hl));
+  padding: 0 0.28em;
+  margin: 0 -0.1em;
+  border-radius: 0.6em 0.25em 0.5em 0.3em;
+  background: linear-gradient(176deg, transparent 6%, var(--hl) 11%, var(--hl) 88%, transparent 93%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.rainbow-word span:nth-child(8n + 1) { color: #e03131; }
+.rainbow-word span:nth-child(8n + 2) { color: var(--orange-m); }
+.rainbow-word span:nth-child(8n + 3) { color: var(--yellow-m); }
+.rainbow-word span:nth-child(8n + 4) { color: var(--green); }
+.rainbow-word span:nth-child(8n + 5) { color: #0c8599; }
+.rainbow-word span:nth-child(8n + 6) { color: var(--blue); }
+.rainbow-word span:nth-child(8n + 7) { color: var(--indigo-m); }
+.rainbow-word span:nth-child(8n + 8) { color: var(--pink); }
+
+/* ---------- navigation ----------
+ * The header is a row of hand-drawn title pictures: the logo (home) and one per page.
+ * Their white background melts into the paper (multiply); on hover only the picture moves,
+ * the current page sits on a soft patch of its own color.
+ */
+
+.nav {
+  position: relative;
+  z-index: 10;
+  border-bottom: 2px dashed var(--line);
+  background: var(--paper);
+}
+
+.pic-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding-block: 8px;
+}
+
+.pic-nav > nav {
+  flex: 0 1 auto;
+}
+
+.pic-links {
+  display: flex;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pic-link {
+  display: block;
+  border-radius: 999px;
+}
+
+.pic-links li {
+  flex: 0 1 165px;
+}
+
+.pic-home {
+  flex: 0 1 180px;
+}
+
+.pic-link img {
+  display: block;
+  width: 100%;
+  height: auto;
+  mix-blend-mode: multiply;
+  transition: transform 0.15s ease;
+}
+
+.pic-link:hover img,
+.pic-link:focus-visible img {
+  transform: translateY(-3px) rotate(-1.5deg);
+}
+
+.pic-link:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.pic-links a[aria-current="page"] {
+  background: radial-gradient(closest-side, var(--page-l) 55%, transparent);
+}
+
+/* phones: logo on top, the five pages in one row under it */
+@media (max-width: 760px) {
+  .pic-nav {
+    flex-direction: column;
+    gap: 2px;
+    padding-block: 6px 4px;
+  }
+
+  .pic-home {
+    flex: none;
+    width: 150px;
+  }
+
+  .pic-nav > nav {
+    width: 100%;
+  }
+
+  .pic-links {
+    gap: 2px;
+  }
+
+  .pic-links li {
+    flex: 1 1 0;
+  }
+}
+
+/* ---------- page header ---------- */
+
+.page-head {
+  position: relative;
+  padding-block: 34px 22px;
+}
+
+.kicker {
+  margin: 0 0 6px;
+  font: 600 16px/1.3 var(--font-head);
+  color: var(--ink-soft);
+  letter-spacing: 0.02em;
+}
+
+.page-title {
+  margin: 0;
+  max-width: 14ch;
+  font: 800 clamp(38px, 5.6vw, 62px)/1.04 var(--font-head);
+  letter-spacing: -0.01em;
+}
+
+/* drawn title image instead of the text title (the text stays for screen readers) */
+.page-title.has-art {
+  max-width: none;
+  line-height: 0;
+}
+
+.title-art {
+  display: block;
+  width: min(100%, 440px);
+  height: auto;
+  margin-inline: auto;
+  mix-blend-mode: multiply; /* the image's white background blends into the paper */
+}
+
+/* with a title image the header is centered like a section cover: image, then the small line under it */
+.page-head-text.has-art {
+  text-align: center;
+}
+
+.page-head-text.has-art .kicker {
+  margin: 2px 0 0;
+  font-size: 18px;
+}
+
+.page-head:has(.page-head-text.has-art) {
+  padding-block: 18px 28px;
+}
+
+.lead {
+  max-width: 36ch;
+  margin: 14px 0 0;
+  font-size: 22px;
+  line-height: 1.35;
+  color: var(--ink-soft);
+}
+
+/* header: on wide screens text on the left, image on the right; on narrow ones the image goes on top, full width */
+.page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px 36px;
+}
+
+.page-head-text {
+  flex: 1 1 340px;
+  min-width: 0;
+}
+
+/* subpages have no image next to the text, so the intro can be wider */
+.page-head .lead {
+  max-width: 62ch;
+}
+
+
+/* ---------- home page brain image ---------- */
+
+/*
+ * With a custom image file (ART_IMAGE), two stacked layers:
+ *  - black-and-white at the bottom (.art-gray), color on top (.art-color)
+ *  - on load a soft-edged "brush stroke" sweeps from left to right: where it passes,
+ *    the grey disappears and the color shows. --sweep is an animatable (registered) variable.
+ * The edges fade out, and thanks to multiply the image's light background blends into the paper.
+ */
+@property --sweep {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+
+.has-image {
+  position: relative;
+}
+
+.art-img {
+  --edge-x: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+  --edge-y: linear-gradient(180deg, transparent 0, #000 8%, #000 92%, transparent 100%);
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: right center;
+  filter: brightness(1.04);
+  mix-blend-mode: multiply;
+  -webkit-mask-image: var(--edge-x), var(--edge-y);
+  -webkit-mask-composite: source-in;
+  mask-image: var(--edge-x), var(--edge-y);
+  mask-composite: intersect;
+}
+
+.art-gray {
+  filter: grayscale(1) brightness(1.04);
+  -webkit-mask-image: linear-gradient(90deg, transparent calc(var(--sweep) - 14%), #000 var(--sweep)), var(--edge-x), var(--edge-y);
+  mask-image: linear-gradient(90deg, transparent calc(var(--sweep) - 14%), #000 var(--sweep)), var(--edge-x), var(--edge-y);
+  animation: art-sweep 3.2s cubic-bezier(0.45, 0, 0.25, 1) 0.4s both;
+}
+
+.art-color {
+  position: absolute;
+  inset: 0;
+  height: 100% !important;
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(var(--sweep) - 14%), transparent var(--sweep)), var(--edge-x), var(--edge-y);
+  mask-image: linear-gradient(90deg, #000 calc(var(--sweep) - 14%), transparent var(--sweep)), var(--edge-x), var(--edge-y);
+  animation: art-sweep 3.2s cubic-bezier(0.45, 0, 0.25, 1) 0.4s both;
+}
+
+/* while the image loads: empty space (the size is already known), the sweep starts only after loading */
+.has-image.is-loading .art-img {
+  visibility: hidden;
+  animation: none;
+}
+
+@keyframes art-sweep {
+  from {
+    --sweep: 0%;
+  }
+  to {
+    --sweep: 114%;
+  }
+}
+
+/*
+ * "Color flashlight" (common.js: enableColorPeek): after the sweep the mask of the two layers becomes a circle.
+ * By default the circle is huge (everything colored); hovering shrinks it around the cursor,
+ * and the black-and-white layer shows around the circle. On leaving, the circle expands again.
+ */
+@property --r {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 4000px;
+}
+
+@property --mx {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --my {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+.has-image.peek-ready {
+  --r: var(--r-big, 4000px);
+  pointer-events: auto;
+  transition:
+    --r 1.4s cubic-bezier(0.25, 0.6, 0.3, 1),
+    --mx 0.2s ease-out,
+    --my 0.2s ease-out;
+}
+
+/* slow when going in (turning grey), so an accidental hover doesn't yank the image to grey */
+.has-image.peek-ready.is-peek {
+  --r: 130px;
+  transition:
+    --r 1.6s cubic-bezier(0.45, 0, 0.25, 1),
+    --mx 0.2s ease-out,
+    --my 0.2s ease-out;
+}
+
+.has-image.no-peek-anim {
+  transition: none !important;
+}
+
+.peek-ready .art-color {
+  -webkit-mask-image: radial-gradient(circle var(--r) at var(--mx) var(--my), #000 calc(var(--r) * 0.45), transparent var(--r)), var(--edge-x), var(--edge-y);
+  mask-image: radial-gradient(circle var(--r) at var(--mx) var(--my), #000 calc(var(--r) * 0.45), transparent var(--r)), var(--edge-x), var(--edge-y);
+}
+
+.peek-ready .art-gray {
+  -webkit-mask-image: radial-gradient(circle var(--r) at var(--mx) var(--my), transparent calc(var(--r) * 0.45), #000 var(--r)), var(--edge-x), var(--edge-y);
+  mask-image: radial-gradient(circle var(--r) at var(--mx) var(--my), transparent calc(var(--r) * 0.45), #000 var(--r)), var(--edge-x), var(--edge-y);
+}
+
+/* ---------- sketch card ---------- */
+
+.card {
+  position: relative;
+  background: var(--card);
+  border: 2.5px solid var(--ink);
+  border-radius: var(--r-card);
+  box-shadow: var(--sh-card);
+  padding: 14px 16px 14px;
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.badge {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+  font: 800 15px/1 var(--font-head);
+}
+
+.card-title {
+  flex: 1;
+  margin: 0;
+  font: 700 21px/1.25 var(--font-head);
+}
+
+/* ---------- buttons, chips, search ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 8px 16px;
+  border: 2.5px solid var(--ink);
+  border-radius: var(--r-btn);
+  background: var(--card);
+  box-shadow: var(--sh-ink);
+  color: var(--ink);
+  font: 700 16px/1.1 var(--font-head);
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: var(--sh-ink-hover);
+  text-decoration: none;
+}
+
+.btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.btn[disabled] {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.btn-primary {
+  background: var(--page-l, var(--orange-l));
+}
+
+.btn-ghost {
+  background: transparent;
+  box-shadow: none;
+  border-style: dashed;
+  color: var(--ink-soft);
+}
+
+.btn-ghost:hover {
+  box-shadow: none;
+}
+
+.btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* segmented view switcher (e.g. Poster / Notebook / Blueprint) */
+.seg {
+  display: inline-flex;
+  border: 2px solid var(--ink);
+  border-radius: var(--r-btn);
+  overflow: hidden;
+  background: var(--card);
+}
+
+.seg button {
+  padding: 7px 12px;
+  border: 0;
+  border-right: 2px solid var(--ink);
+  background: transparent;
+  color: var(--ink-soft);
+  font: 700 15px/1 var(--font-head);
+  cursor: pointer;
+}
+
+.seg button:last-child {
+  border-right: 0;
+}
+
+.seg button[aria-pressed="true"] {
+  background: var(--page-l);
+  color: var(--ink);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 5px 12px;
+  border: 2px solid var(--ink);
+  border-radius: var(--r-btn);
+  background: var(--card);
+  color: var(--ink);
+  font: 600 15px/1 var(--font-head);
+  cursor: pointer;
+}
+
+.chip:hover {
+  background: var(--hover);
+}
+
+.chip[aria-pressed="true"] {
+  background: var(--c);
+  box-shadow: var(--sh-ink-small);
+}
+
+.chip-count {
+  color: var(--ink-faint);
+  font-weight: 600;
+}
+
+.chip[aria-pressed="true"] .chip-count {
+  color: var(--ink-soft);
+}
+
+.search {
+  position: relative;
+  flex: 1 1 280px;
+  max-width: 440px;
+}
+
+.search input {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 44px 10px 16px;
+  border: 2.5px solid var(--ink);
+  border-radius: var(--r-btn);
+  background: var(--card);
+  color: var(--ink);
+  font: 19px/1.2 var(--font-hand);
+}
+
+.search input::placeholder {
+  color: var(--ink-faint);
+}
+
+.search kbd {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 1px 7px;
+  border: 1.5px solid var(--ink-faint);
+  border-radius: 5px;
+  color: var(--ink-faint);
+  font: 600 14px/1.3 var(--font-code);
+  pointer-events: none;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 18px;
+  margin-bottom: 22px;
+}
+
+.level {
+  display: inline-block;
+  padding: 2px 9px;
+  border: 1.8px solid currentColor;
+  border-radius: var(--r-small);
+  font: 700 13px/1.4 var(--font-head);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.level-beginner { color: var(--green); }
+.level-intermediate { color: var(--orange); }
+.level-advanced { color: var(--indigo-m); }
+
+.empty {
+  padding: 30px 0;
+  text-align: center;
+  color: var(--ink-soft);
+  font-size: 22px;
+}
+
+/* ---------- code ---------- */
+
+code,
+pre,
+kbd {
+  font-family: var(--font-code);
+  font-variant-ligatures: none;
+}
+
+.code {
+  position: relative;
+  margin: 10px 0 0;
+}
+
+.code pre {
+  margin: 0;
+  padding: 12px 14px;
+  overflow-x: auto;
+  background: var(--code-bg);
+  border: 2px solid var(--ink);
+  border-radius: var(--r-small);
+  font-size: 14.5px;
+  line-height: 1.55;
+  tab-size: 2;
+}
+
+.code-label {
+  display: inline-block;
+  margin-bottom: 4px;
+  font: 600 14px/1 var(--font-head);
+  color: var(--ink-soft);
+}
+
+.copy {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 9px;
+  border: 1.8px solid var(--ink);
+  border-radius: var(--r-small);
+  background: var(--card);
+  color: var(--ink);
+  font: 600 13px/1.2 var(--font-head);
+  cursor: pointer;
+  opacity: 0.85;
+}
+
+.code-label + .copy {
+  top: 26px;
+}
+
+.copy:hover,
+.copy:focus-visible {
+  opacity: 1;
+  background: var(--yellow-l);
+}
+
+.tok-k { color: var(--indigo-m); }
+.tok-s { color: var(--green); }
+.tok-n { color: var(--orange); }
+.tok-c { color: #8a8579; font-style: italic; }
+.tok-f { color: var(--blue); }
+
+/* ---------- legend dot ---------- */
+
+.dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--must);
+  box-shadow: 0 0 0 1.6px var(--ink);
+}
+
+.level-good .dot { background: var(--good); }
+
+.level-extra .dot {
+  background: transparent;
+  box-shadow: none;
+  border: 1.8px dashed var(--ink-faint);
+}
+
+/* ---------- footer, toast ---------- */
+
+.footer {
+  margin-top: 40px;
+  border-top: 2px dashed var(--line);
+  color: var(--ink-soft);
+  font-size: 17px;
+}
+
+.footer-inner {
+  display: grid;
+  gap: 4px;
+  padding-block: 18px 30px;
+  text-align: center;
+}
+
+.footer p {
+  margin: 0;
+}
+
+.footer-motto {
+  color: var(--ink-faint);
+}
+
+.footer a,
+.linkbtn {
+  color: var(--teal);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.footer a:hover,
+.linkbtn:hover {
+  text-decoration: underline wavy;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.linkbtn {
+  appearance: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Contact me window: always fits the screen, only the message box shrinks on short screens */
+.contact {
+  position: fixed;
+  width: calc(100% - 32px);
+  max-width: 460px;
+  max-height: calc(100svh - 24px);
+  padding: 20px 22px 14px;
+  overflow: hidden;
+  border: 2.5px solid var(--ink);
+  border-radius: var(--r-card);
+  background: var(--card);
+  box-shadow: var(--sh-ink-hover);
+  color: var(--ink);
+  font-family: var(--font-hand);
+}
+
+.contact::backdrop {
+  background: rgba(43, 42, 40, 0.5);
+}
+
+.contact h2 {
+  display: inline-block;
+  margin: 0 44px 6px 0;
+  padding: 0 0.25em;
+  background: linear-gradient(176deg, transparent 6%, var(--page-l, var(--yellow-l)) 11%, var(--page-l, var(--yellow-l)) 88%, transparent 93%);
+  font: 800 23px/1.2 var(--font-head);
+}
+
+.contact-lead {
+  margin: 0 0 12px;
+  color: var(--ink-soft);
+  font-size: 16px;
+}
+
+.contact label {
+  display: block;
+  margin-bottom: 10px;
+  font: 700 15px/1.2 var(--font-head);
+}
+
+.contact input,
+.contact textarea {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 7px 10px;
+  border: 2px solid var(--ink);
+  border-radius: var(--r-small);
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.3 var(--font-hand);
+}
+
+.contact input:focus-visible,
+.contact textarea:focus-visible {
+  outline: 3px solid var(--page-l, var(--yellow-l));
+  outline-offset: 1px;
+}
+
+.contact textarea {
+  height: clamp(56px, 100svh - 430px, 140px);
+  resize: none;
+}
+
+.contact .botcheck {
+  display: none;
+}
+
+.contact-send {
+  display: flex;
+  width: fit-content;
+  margin: 4px 0 0 auto;
+}
+
+.contact-status {
+  min-height: 1.3em;
+  margin: 6px 0 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.contact-small {
+  margin: 2px 0 0;
+  color: var(--ink-faint);
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.contact-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 32px;
+  height: 32px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--card);
+  box-shadow: var(--sh-ink-small);
+  color: var(--ink);
+  font: 700 20px/1 var(--font-head);
+  cursor: pointer;
+}
+
+.contact-close:hover {
+  background: var(--page-l, var(--hover));
+}
+
+.toast {
+  position: fixed;
+  z-index: 50;
+  left: 50%;
+  bottom: 22px;
+  max-width: calc(100% - 32px);
+  padding: 10px 18px;
+  transform: translate(-50%, 20px);
+  border-radius: var(--r-card);
+  background: var(--ink);
+  color: var(--paper);
+  font: 600 16px/1.3 var(--font-head);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s, transform 0.25s;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 760px) {
+  :root {
+    --gutter: 16px;
+  }
+
+  body {
+    font-size: 18px;
+  }
+
+  .page-head {
+    padding-block: 26px 16px;
+  }
+
+  .lead {
+    font-size: 20px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  body {
+    background: #fff;
+    font-size: 13px;
+  }
+
+  .nav,
+  .footer,
+  .contact,
+  .toolbar,
+  .copy,
+  .no-print,
+  .toast {
+    display: none !important;
+  }
+
+  .card {
+    box-shadow: none;
+    break-inside: avoid;
+  }
+
+  a {
+    text-decoration: none;
+  }
+}

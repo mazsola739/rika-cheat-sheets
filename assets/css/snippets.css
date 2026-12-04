@@ -1,0 +1,820 @@
+/* Snippets: a cardboard box with ruled index cards, or code editor windows with a hand-drawn frame. */
+
+/* categories: divider tabs on top of the box (several rows on wide screens, swipeable sideways on narrow ones) */
+.cat-chips {
+  align-items: flex-end;
+  gap: 8px 4px;
+  margin-bottom: 16px;
+  padding: 6px 2px 0;
+  border-bottom: 2.5px solid var(--ink);
+}
+
+.cat-chips li {
+  flex: none;
+}
+
+.cat-chips .chip {
+  --c: var(--cat-c, var(--yellow-l));
+  gap: 5px;
+  min-height: 36px;
+  padding: 6px 11px 5px;
+  border-bottom-width: 0;
+  border-radius: 12px 14px 0 0 / 10px 12px 0 0;
+  background: color-mix(in srgb, var(--c) 62%, var(--card));
+  box-shadow: none;
+  transition: transform 0.15s, background-color 0.15s;
+}
+
+.cat-chips .chip:hover {
+  background: color-mix(in srgb, var(--c) 85%, var(--card));
+  transform: translateY(-2px);
+}
+
+.cat-chips .chip[aria-pressed="true"] {
+  background: var(--c);
+  box-shadow: none;
+  transform: translateY(-3px);
+  padding-bottom: 8px;
+  margin-bottom: -3px;
+}
+
+@media (max-width: 760px) {
+  .cat-chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-top: 8px;
+    scrollbar-width: thin;
+  }
+}
+
+.cat-chips .chip-swatch {
+  display: none;
+}
+
+/* result count + pager on one row above the list */
+.list-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 16px;
+  margin: 0 0 18px;
+}
+
+.list-head .result-line {
+  margin: 0;
+}
+
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.pager[hidden] {
+  display: none;
+}
+
+.pg {
+  min-width: 34px;
+  height: 34px;
+  padding: 0 8px;
+  border: 2px solid transparent;
+  border-radius: 50% 45% 52% 48%;
+  background: none;
+  color: var(--pen, var(--ink));
+  font: 700 18px/1 var(--font-hand);
+  cursor: pointer;
+}
+
+.pg:hover:not([disabled]) {
+  border-color: var(--ink-faint);
+}
+
+.pg[aria-current="page"] {
+  border-color: var(--pen, var(--ink));
+  background: var(--page-l);
+}
+
+.pg[disabled] {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.pg-step {
+  font: 800 22px/1 var(--font-head);
+}
+
+.pg-gap {
+  padding: 0 2px;
+  color: var(--ink-faint);
+}
+
+.pager-bottom {
+  justify-content: center;
+  margin: 6px 0 10px;
+}
+
+.pager-bottom .pg {
+  min-width: 40px;
+  height: 40px;
+  font-size: 20px;
+}
+
+/* on narrow screens only the arrows at the top (the page number is in the results row), smaller buttons at the bottom */
+@media (max-width: 560px) {
+  #pager-top .pg:not(.pg-step),
+  #pager-top .pg-gap {
+    display: none;
+  }
+
+  .pager {
+    gap: 2px;
+  }
+
+  .pager-bottom .pg {
+    min-width: 32px;
+    height: 36px;
+    padding: 0 4px;
+    font-size: 18px;
+  }
+}
+
+/* group heading on the "All" tab */
+.group-head {
+  column-span: all;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 64px;
+  margin: 0;
+  font: 800 23px/1 var(--font-head);
+}
+
+.gh-tape {
+  padding: 5px 18px;
+  background: color-mix(in srgb, var(--c) 80%, transparent);
+  clip-path: polygon(0 0, 100% 0, 97% 25%, 100% 50%, 97% 75%, 100% 100%, 0 100%, 3% 75%, 0 50%, 3% 25%);
+  transform: rotate(-1deg);
+}
+
+.gh-count {
+  color: var(--pen, var(--ink-faint));
+  font: 400 18px/1 var(--font-hand);
+}
+
+.fav-filter[aria-pressed="true"] {
+  --c: var(--yellow-l);
+}
+
+.result-line {
+  margin: 0 0 18px;
+  color: var(--ink-soft);
+}
+
+.toolbar .seg {
+  margin-left: auto;
+}
+
+.windows {
+  columns: 2 440px;
+  column-gap: 26px;
+}
+
+/* ---------- CODE WINDOW view: dark editor with a file tab, line numbers, console, status bar ---------- */
+
+.window {
+  --ed-bg: #1e1f2b;
+  --ed-bar: #15161f;
+  --ed-line: #2b2d3c;
+  --ed-text: #e4e6f1;
+  --ed-muted: #8a8fa8;
+  break-inside: avoid;
+  margin: 0 0 26px;
+  overflow: hidden;
+  border: 2.5px solid var(--ink);
+  border-radius: var(--r-card);
+  background: var(--ed-bg);
+  box-shadow: var(--sh-card);
+  color: var(--ed-text);
+  scroll-margin-top: 20px;
+}
+
+.window:target,
+.window.flash {
+  box-shadow: 0 0 0 4px var(--c), var(--sh-card);
+}
+
+/* title bar: traffic lights, the file tab, buttons */
+.win-bar {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  padding: 8px 10px 0 14px;
+  background: var(--ed-bar);
+}
+
+.win-dots {
+  display: inline-flex;
+  align-self: center;
+  gap: 7px;
+  padding-bottom: 8px;
+}
+
+.win-dots i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.win-dots i:nth-child(1) { background: #ff5f57; }
+.win-dots i:nth-child(2) { background: #febc2e; }
+.win-dots i:nth-child(3) { background: #28c840; }
+
+.win-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  margin: 0 0 0 6px;
+  padding: 8px 16px 9px 12px;
+  border-top: 2px solid var(--c);
+  border-radius: 8px 8px 0 0;
+  background: var(--ed-bg);
+  font: 600 13.5px/1.2 var(--font-code);
+}
+
+.win-tab a {
+  overflow: hidden;
+  color: var(--ed-text);
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.win-js {
+  flex: none;
+  color: #f7df1e;
+  font: 800 10.5px/1 var(--font-code);
+}
+
+.win-tools {
+  display: inline-flex;
+  flex: none;
+  align-self: center;
+  gap: 6px;
+  margin-left: auto;
+  padding-bottom: 8px;
+}
+
+.win-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 28px;
+  padding: 0 10px;
+  border: 1.5px solid #3a3d52;
+  border-radius: 6px;
+  background: #24263a;
+  color: var(--ed-text);
+  font: 700 13px/1 var(--font-head);
+  cursor: pointer;
+}
+
+.win-btn:hover {
+  border-color: #565a78;
+  background: #2f3249;
+}
+
+.win-btn.fav {
+  color: var(--ed-muted);
+  font-size: 16px;
+}
+
+.win-btn.fav[aria-pressed="true"] {
+  color: var(--yellow-m);
+  background: #3a3420;
+}
+
+.win-btn.run-btn {
+  border-color: #2f6b45;
+  background: #1d3527;
+  color: var(--green-l);
+}
+
+.win-btn.run-btn:hover {
+  background: #25503a;
+}
+
+.win-btn.reset-btn {
+  border-style: dashed;
+  color: var(--ed-muted);
+}
+
+/* path above the code */
+.win-crumbs {
+  margin: 0;
+  padding: 6px 16px 5px;
+  border-bottom: 1px solid var(--ed-line);
+  color: var(--ed-muted);
+  font: 12px/1.4 var(--font-code);
+}
+
+/* the source: numbered lines, long lines wrap (no horizontal scrolling) */
+.win-src {
+  margin: 0;
+  padding: 10px 14px 14px 0;
+  counter-reset: ln;
+  background: linear-gradient(90deg, #191a24 0 3.5em, transparent 3.5em);
+  color: var(--ed-text);
+  font: 13.5px/1.6 var(--font-code);
+  tab-size: 2;
+}
+
+.win-src code {
+  display: block;
+}
+
+.win-src .ln {
+  position: relative;
+  display: block;
+  min-height: 1.6em;
+  padding-left: 4.4em;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.win-src .ln::before {
+  counter-increment: ln;
+  content: counter(ln);
+  position: absolute;
+  left: 0;
+  width: 2.7em;
+  color: #575c78;
+  text-align: right;
+  user-select: none;
+}
+
+.win-src .tok-k { color: #c792ea; }
+.win-src .tok-s { color: #c3e88d; }
+.win-src .tok-n { color: #f78c6c; }
+.win-src .tok-c { color: #7a82a8; font-style: italic; }
+.win-src .tok-f { color: #82aaff; }
+
+.win-src [data-part] {
+  caret-color: #fff;
+}
+
+.win-src [data-part]:focus {
+  outline: 1px dashed rgba(255, 255, 255, 0.35);
+  outline-offset: 2px;
+}
+
+/* after running: console panel */
+.window .run-out {
+  margin: 0;
+  padding: 8px 16px 10px;
+  border-top: 1px solid var(--ed-line);
+  background: #14151d;
+  color: var(--ed-text);
+  font: 13px/1.6 var(--font-code);
+}
+
+.window .run-out::before {
+  content: attr(data-title);
+  display: block;
+  margin-bottom: 4px;
+  color: var(--ed-muted);
+  font: 700 11px/1.4 var(--font-code);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.window .run-expr,
+.window .run-arrow,
+.window .run-wait,
+.window .run-hint {
+  color: var(--ed-muted);
+}
+
+.window .run-value {
+  color: var(--ed-text);
+}
+
+.window .run-ok .run-value,
+.window .run-tick {
+  color: var(--green-l);
+}
+
+.window .run-err {
+  color: var(--pink-l);
+}
+
+.window .run-log {
+  color: #a5adcb;
+}
+
+/* status bar in the category's color */
+.win-status {
+  display: flex;
+  gap: 16px;
+  padding: 3px 14px 4px;
+  background: var(--c);
+  color: #1f2433;
+  font: 600 11.5px/1.5 var(--font-code);
+}
+
+.win-status-end {
+  margin-left: auto;
+}
+
+@media (max-width: 560px) {
+  .win-dots {
+    display: none;
+  }
+
+  .win-tab {
+    margin-left: 0;
+  }
+
+  .win-status span:nth-child(4) {
+    display: none;
+  }
+}
+
+/* ---------- INDEX CARD view: cardboard box with ruled index cards inside ---------- */
+
+/* the category tabs sit on top of the box */
+[data-sn-view="cards"] .cat-chips {
+  margin-bottom: 0;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: 22px 20px;
+  padding: 26px 22px 30px;
+  border: 2.5px solid var(--ink);
+  border-top: 0;
+  border-radius: 0 0 16px 14px;
+  /* calm, light kraft paper: just a faint dot pattern, like the page paper, without stripes */
+  background-color: #ead9bd;
+  background-image:
+    radial-gradient(rgba(122, 90, 54, 0.12) 1px, transparent 1.4px),
+    linear-gradient(180deg, rgba(255, 250, 238, 0.35), rgba(160, 120, 70, 0.08));
+  background-size: 16px 16px, 100% 100%;
+  box-shadow: inset 0 10px 16px -10px rgba(90, 60, 25, 0.35), var(--sh-card);
+}
+
+/* divider sheet on the "All" tab: the category tab and the edge of the sheet */
+.cards .group-head {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  height: auto;
+  margin: 4px 0 -8px;
+  border-bottom: 3px solid color-mix(in srgb, var(--c) 75%, #7a5a36);
+}
+
+.cards .group-head:not(:first-child) {
+  margin-top: 18px;
+}
+
+.cards .gh-tape {
+  padding: 7px 18px 5px;
+  border: 2.2px solid var(--ink);
+  border-bottom: 0;
+  border-radius: 10px 12px 0 0;
+  background: var(--c);
+  clip-path: none;
+  transform: none;
+  font: 800 19px/1.1 var(--font-head);
+}
+
+.cards .gh-count {
+  padding-bottom: 6px;
+  color: #4d3a26;
+  font: 700 18px/1 var(--font-hand);
+}
+
+/* the card: its two sides in the same cell, rotating when flipped */
+.icard {
+  display: grid;
+  perspective: 1600px;
+  scroll-margin-top: 20px;
+}
+
+.icard-inner {
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+
+.icard.is-flipped .icard-inner {
+  transform: rotateY(180deg);
+}
+
+/* ruled index card: colored strip on top, red line under the header, then blue lines */
+.icard-face {
+  --lh: 24px;
+  --head: 50px;
+  position: relative;
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0 16px 14px;
+  border-radius: var(--r-small);
+  background-color: #fffef8;
+  background-image:
+    linear-gradient(var(--c), var(--c)),
+    linear-gradient(var(--pink-l), var(--pink-l)),
+    repeating-linear-gradient(transparent 0 calc(var(--lh) - 1px), #bcd5f0 calc(var(--lh) - 1px) var(--lh));
+  background-repeat: no-repeat;
+  background-size: 100% 8px, 100% 2px, 100% calc(100% - var(--head));
+  background-position: 0 0, 0 calc(var(--head) - 2px), 0 var(--head);
+  box-shadow: var(--sh-card);
+  backface-visibility: hidden;
+}
+
+.icard-back {
+  transform: rotateY(180deg);
+  background-color: #fbf9f1;
+}
+
+.icard:target .icard-face,
+.icard.flash .icard-face {
+  box-shadow: 0 0 0 4px var(--c), var(--sh-card);
+}
+
+.icard-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: var(--head);
+  padding-top: 6px;
+}
+
+.icard-title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  font: 800 20px/1.2 var(--font-head);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.icard-title a {
+  text-decoration: none;
+}
+
+.icard-tools {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.icard-side {
+  color: #c2414b;
+  font: 700 15px/1 var(--font-hand);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.icard-btn {
+  height: 28px;
+  min-width: 30px;
+  padding: 0 9px;
+  border: 1.6px solid var(--ink);
+  border-radius: var(--r-small);
+  background: var(--card);
+  color: var(--ink);
+  font: 700 13px/1 var(--font-head);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.icard-btn:hover {
+  background: var(--yellow-l);
+}
+
+.icard-btn.fav {
+  color: var(--ink-faint);
+  font-size: 16px;
+}
+
+.icard-btn.fav[aria-pressed="true"] {
+  color: var(--orange);
+  background: #fff3bf;
+}
+
+/* each line is exactly one card line (24px), so the text and the code sit on the rules */
+.icard-desc,
+.icard-more {
+  margin: 0;
+  color: #13286b;
+  font: 400 18px/var(--lh) var(--font-hand);
+}
+
+.icard-more {
+  color: #2b3655;
+  font-size: 16.5px;
+}
+
+.icard-code,
+.icard-example {
+  margin: 0;
+  padding: 0;
+  background: none;
+  color: #1f2a44;
+  font: 13.5px/var(--lh) var(--font-code);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 2;
+}
+
+.icard-desc + .icard-code,
+.icard-more + .icard-example {
+  margin-top: var(--lh);
+}
+
+.icard-example {
+  color: #3b4a6b;
+}
+
+.icard-face .tok-k { color: #5f3dc4; }
+.icard-face .tok-f { color: var(--blue); }
+.icard-face .tok-s { color: var(--green); }
+.icard-face .tok-n { color: var(--orange); }
+.icard-face .tok-c { color: #5c6b8a; }
+
+.icard-face .run-out {
+  margin: var(--lh) 0 0;
+  padding: 0;
+  border: 0;
+  font-size: 13.5px;
+  line-height: var(--lh);
+}
+
+.icard-face .run-hint {
+  margin: 0;
+  font-size: 15px;
+  line-height: var(--lh);
+}
+
+/* bottom of the back: run and reset (leaves room for the corners) */
+.icard-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  padding: 14px 44px 0 0;
+}
+
+/* dog-ear: the bottom-right corner is folded in, clicking it flips the card */
+.dog-ear {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-top-left-radius: 7px;
+  background: linear-gradient(to top left, #c7a57a 0 50%, #efe7d4 50% 62%, #fbf6ea 82%, #e6dcc5 100%);
+  box-shadow: -2px -2px 4px rgba(60, 40, 20, 0.22);
+  cursor: pointer;
+  transition: width 0.18s, height 0.18s, box-shadow 0.18s;
+}
+
+.dog-ear:hover,
+.dog-ear:focus-visible {
+  width: 46px;
+  height: 46px;
+  box-shadow: -3px -3px 6px rgba(60, 40, 20, 0.28);
+}
+
+.dog-ear:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icard-inner {
+    transition: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .cards {
+    padding: 18px 12px 22px;
+  }
+
+  .icard-face {
+    padding-inline: 12px;
+  }
+}
+
+/* ---------- ▶ run on the card / in the code window ---------- */
+
+.run-btn {
+  background: #d3f9d8;
+}
+
+.icard-btn.run-btn:hover {
+  background: var(--green-l);
+}
+
+.run-btn[disabled] {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.reset-btn {
+  border-style: dashed;
+  color: var(--ink-soft);
+}
+
+/* `.win-btn` is inline-flex, so hidden has to be enforced separately */
+.reset-btn[hidden],
+.run-out[hidden] {
+  display: none;
+}
+
+/* editable code and example: a dashed border on click shows that it can be edited */
+[data-part] {
+  border-radius: 3px;
+  outline: none;
+  caret-color: var(--indigo);
+}
+
+[data-part]:focus {
+  outline: 2px dashed rgba(28, 61, 150, 0.45);
+  outline-offset: 3px;
+}
+
+/* results: one row per call → the returned value, a green checkmark on a match */
+.run-out {
+  margin: 9px 0 0;
+  padding: 8px 0 0;
+  border-top: 1.6px dashed rgba(31, 42, 68, 0.28);
+  list-style: none;
+  color: var(--indigo);
+  font: 13.5px/1.55 var(--font-code);
+}
+
+.run-line {
+  overflow-wrap: anywhere;
+}
+
+.run-expr,
+.run-arrow,
+.run-wait {
+  color: #5c6b8a;
+}
+
+.run-value {
+  color: var(--indigo);
+  font-weight: 700;
+}
+
+.run-ok .run-value,
+.run-tick {
+  color: var(--green);
+}
+
+.run-tick {
+  font-weight: 800;
+}
+
+.run-err {
+  color: #c92a2a;
+}
+
+.run-log {
+  padding-left: 14px;
+  color: #5c6b8a;
+  font-style: italic;
+}
+
+.run-log-label {
+  font-style: normal;
+  font-weight: 700;
+}
+
+.run-hint {
+  margin-top: 6px;
+  color: #5c6b8a;
+  font: 400 15px/1.3 var(--font-hand);
+}
+
+@media (max-width: 760px) {
+  .windows {
+    columns: 1;
+  }
+}

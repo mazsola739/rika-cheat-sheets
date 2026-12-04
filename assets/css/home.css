@@ -1,0 +1,133 @@
+/* Home page */
+
+.hero {
+  padding-block: 28px 10px;
+}
+
+.hero-art {
+  width: 100%;
+  aspect-ratio: 1000 / 420;
+  max-height: 440px;
+  margin-inline: auto;
+}
+
+.hero-art.has-image {
+  aspect-ratio: auto;
+  max-height: none;
+}
+
+.hero-art.has-image .art-img {
+  height: auto;
+  object-position: center;
+}
+
+.hero-text {
+  max-width: 760px;
+  margin: 6px auto 0;
+  text-align: center;
+}
+
+.home .hero-text .lead {
+  max-width: 46ch;
+  margin-inline: auto;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.home .footer {
+  font-size: 14px;
+}
+
+.home .hero-text .kicker {
+  font-size: 14px;
+}
+
+/* small handwritten note under the buttons: where the collection started */
+.origin-note {
+  display: inline-block;
+  margin: 22px 0 0;
+  padding: 4px 16px;
+  color: var(--indigo);
+  font: 600 14px/1.3 var(--font-head);
+  background: linear-gradient(176deg, transparent 8%, var(--yellow-l) 12%, var(--yellow-l) 86%, transparent 92%);
+  transform: rotate(-1.5deg);
+}
+
+/* on desktop the home page fits one screen: the image gets whatever space is left after the rest */
+@media (min-width: 761px) and (min-height: 560px) {
+  body.home {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100svh;
+  }
+
+  /* only the image shrinks; if that is not enough, the page scrolls instead, but nothing overlaps */
+  body.home main {
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+  }
+
+  .home .hero {
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+    padding-block: 24px 0;
+  }
+
+  /* the image height is the remaining space and its width follows from that (so the soft edges stay at the image edge) */
+  .home .hero-art,
+  .home .hero-art.has-image {
+    flex: 1 1 0;
+    align-self: center;
+    width: auto;
+    max-width: 100%;
+    min-height: 120px;
+    max-height: 520px;
+    aspect-ratio: 2172 / 724;
+  }
+
+  .home .hero-art.has-image .art-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .home .hero-text {
+    max-width: none;
+    margin-top: 2px;
+  }
+
+  .home .hero-text .lead {
+    max-width: none;
+    margin-top: 6px;
+  }
+
+  .home .origin-note {
+    margin-top: 14px;
+  }
+
+  .home .footer {
+    margin-top: 14px;
+  }
+
+  .home .footer-inner {
+    padding-block: 8px 12px;
+  }
+}
+
+@media (max-width: 760px) {
+  .home .hero-text .kicker,
+  .home .origin-note,
+  .home .footer {
+    font-size: 13px;
+  }
+}
+
+/* wide screens: the short intro stays on one line */
+@media (min-width: 1000px) {
+  .home .hero-text .lead {
+    white-space: nowrap;
+  }
+}

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="sn.docTitle">JavaScript snippets · Rika cheat sheets</title>
+  <meta name="description" data-i18n-attr="content:sn.desc" content="Short, reusable JavaScript snippets grouped by category, with search, favorites and one-click copy.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Shantell+Sans:wght@400..800&display=swap">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/snippets.css">
+</head>
+<body class="page-snippets">
+  <header class="nav">
+    <div class="wrap pic-nav">
+      <a class="pic-link pic-home" href="./" title="Home"><img src="assets/img/logo.webp" alt="Rika cheat sheets" width="1808" height="809"></a>
+      <nav data-i18n-attr="aria-label:nav.menu" aria-label="Main menu">
+        <ul class="pic-links">
+          <li><a class="pic-link" href="principles.html"><img src="assets/img/title-principles.webp" alt="" width="692" height="313"><span class="sr-only" data-i18n="nav.principles">Principles</span></a></li>
+          <li><a class="pic-link" href="roadmap.html"><img src="assets/img/title-roadmap.webp" alt="" width="685" height="304"><span class="sr-only" data-i18n="nav.roadmap">Roadmap</span></a></li>
+          <li><a class="pic-link" href="cheatsheets.html"><img src="assets/img/title-cheatsheets.webp" alt="" width="700" height="297"><span class="sr-only" data-i18n="nav.sheets">Cheat sheets</span></a></li>
+          <li><a class="pic-link" href="snippets.html" aria-current="page"><img src="assets/img/title-snippets.webp" alt="" width="684" height="296"><span class="sr-only" data-i18n="nav.snippets">Snippets</span></a></li>
+          <li><a class="pic-link" href="https://github.com/mazsola739/rika-cheat-sheets" target="_blank" rel="noopener"><img src="assets/img/title-github.webp" alt="" width="700" height="295"><span class="sr-only">GitHub</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-head wrap">
+      <div class="page-head-text has-art">
+        <h1 class="page-title has-art"><img class="title-art" src="assets/img/title-snippets.webp" alt="" width="684" height="296"><span class="sr-only" data-i18n="sn.title">Snippets</span></h1>
+        <p class="kicker" data-i18n="sn.kicker">JavaScript in small bites</p>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <div class="toolbar">
+        <label class="search">
+          <span class="sr-only" data-i18n="sn.searchLabel">Search snippets</span>
+          <input type="search" id="search" autocomplete="off" data-i18n-attr="placeholder:sn.searchPh" placeholder="Search: name, description…">
+          <kbd aria-hidden="true">/</kbd>
+        </label>
+        <button type="button" class="chip fav-filter" id="fav-filter" aria-pressed="false">★ <span data-i18n="sn.favs">Favorites</span> <span class="chip-count" id="fav-count">0</span></button>
+        <div class="seg" id="view-switch" role="group" data-i18n-attr="aria-label:sn.view" aria-label="View">
+          <button type="button" data-view="windows" data-i18n="sn.view.windows">Code windows</button>
+          <button type="button" data-view="cards" data-i18n="sn.view.cards">Card box</button>
+        </div>
+      </div>
+      <div class="list-head">
+        <p class="result-line" id="result-line" aria-live="polite"></p>
+        <nav class="pager" id="pager-top" data-i18n-attr="aria-label:sn.pages" aria-label="Pages" hidden></nav>
+      </div>
+      <ul class="chips cat-chips" id="categories" data-i18n-attr="aria-label:sn.categories" aria-label="Categories"></ul>
+      <div class="windows" id="windows">
+        <noscript><p class="empty">Snippets need JavaScript.</p></noscript>
+      </div>
+      <nav class="pager pager-bottom" id="pager-bottom" data-i18n-attr="aria-label:sn.pages" aria-label="Pages" hidden></nav>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <p>2021–2026 · HTML, CSS, JavaScript</p>
+      <p class="footer-motto" data-i18n="footer.motto">The more you know, the more colorful it gets.</p>
+      <p class="footer-links"><a href="https://mazsola739.github.io/mazsola739/" target="_blank" rel="noopener" data-i18n="footer.portfolio">Portfolio</a> <span aria-hidden="true">·</span> <a href="https://github.com/mazsola739/rika-cheat-sheets" target="_blank" rel="noopener">GitHub</a> <span aria-hidden="true">·</span> <button type="button" class="linkbtn" data-contact-open>Contact me</button></p>
+    </div>
+  </footer>
+
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/snippet-runner.js"></script>
+  <script src="assets/js/snippets.js"></script>
+</body>
+</html>
