@@ -118,6 +118,14 @@
 }
 
 @media (max-width: 760px) {
+  /* a tall phone: the picture and the text sit in the middle of the free space,
+     not at the top with a big empty gap above the footer */
+  .home main {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
   .home .hero-text .kicker,
   .home .origin-note,
   .home .footer {
