@@ -796,3 +796,31 @@
     display: none;
   }
 }
+
+/* phones: smaller text, so a line holds a whole thought instead of four words */
+@media (max-width: 640px) {
+  .legend {
+    font-size: 16px;
+  }
+
+  .actions-title {
+    font-size: 19px;
+  }
+
+  .progress-label,
+  .total {
+    font-size: 15px;
+  }
+
+  .stage-banner h2 {
+    font-size: 26px;
+  }
+
+  .topic-title {
+    font-size: 17px;
+  }
+
+  .text {
+    font-size: 15.5px;
+  }
+}

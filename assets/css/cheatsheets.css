@@ -1143,3 +1143,14 @@
     -webkit-print-color-adjust: exact;
   }
 }
+
+/* phones: a smaller intro and tab names */
+@media (max-width: 560px) {
+  .sheet-head .sheet-intro {
+    font-size: 17px;
+  }
+
+  .sheet-tab {
+    font-size: 15.5px;
+  }
+}

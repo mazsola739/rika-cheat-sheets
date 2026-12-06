@@ -972,7 +972,7 @@ kbd {
   }
 
   body {
-    font-size: 18px;
+    font-size: 16px;
   }
 
   .page-head {
@@ -980,7 +980,11 @@ kbd {
   }
 
   .lead {
-    font-size: 20px;
+    font-size: 18px;
+  }
+
+  .page-head-text.has-art .kicker {
+    font-size: 16px;
   }
 
 }
