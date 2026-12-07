@@ -117,7 +117,7 @@ body {
   background-size: 24px 24px;
   color: var(--ink);
   font-family: var(--font-hand);
-  font-size: 17px;
+  font-size: 15.5px;
   line-height: 1.4;
 }
 
@@ -288,7 +288,7 @@ svg {
 
 .kicker {
   margin: 0 0 6px;
-  font: 600 16px/1.3 var(--font-head);
+  font: 600 14.5px/1.3 var(--font-head);
   color: var(--ink-soft);
   letter-spacing: 0.02em;
 }
@@ -296,7 +296,7 @@ svg {
 .page-title {
   margin: 0;
   max-width: 14ch;
-  font: 800 clamp(38px, 5.6vw, 62px)/1.04 var(--font-head);
+  font: 800 clamp(34px, 5.6vw, 56px)/1.04 var(--font-head);
   letter-spacing: -0.01em;
 }
 
@@ -321,7 +321,7 @@ svg {
 
 .page-head-text.has-art .kicker {
   margin: 2px 0 0;
-  font-size: 18px;
+  font-size: 16px;
 }
 
 .page-head:has(.page-head-text.has-art) {
@@ -331,7 +331,7 @@ svg {
 .lead {
   max-width: 36ch;
   margin: 14px 0 0;
-  font-size: 22px;
+  font-size: 20px;
   line-height: 1.35;
   color: var(--ink-soft);
 }
@@ -503,13 +503,13 @@ svg {
   border-radius: 50%;
   background: var(--ink);
   color: var(--paper);
-  font: 800 15px/1 var(--font-head);
+  font: 800 13.5px/1 var(--font-head);
 }
 
 .card-title {
   flex: 1;
   margin: 0;
-  font: 700 21px/1.25 var(--font-head);
+  font: 700 19px/1.25 var(--font-head);
 }
 
 /* ---------- buttons, chips, search ---------- */
@@ -519,14 +519,14 @@ svg {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 42px;
-  padding: 8px 16px;
+  min-height: 38px;
+  padding: 7px 14px;
   border: 2.5px solid var(--ink);
   border-radius: var(--r-btn);
   background: var(--card);
   box-shadow: var(--sh-ink);
   color: var(--ink);
-  font: 700 16px/1.1 var(--font-head);
+  font: 700 14.5px/1.1 var(--font-head);
   text-decoration: none;
   cursor: pointer;
   transition: transform 0.1s, box-shadow 0.1s;
@@ -584,7 +584,7 @@ svg {
   border-right: 2px solid var(--ink);
   background: transparent;
   color: var(--ink-soft);
-  font: 700 15px/1 var(--font-head);
+  font: 700 13.5px/1 var(--font-head);
   cursor: pointer;
 }
 
@@ -610,13 +610,13 @@ svg {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 36px;
-  padding: 5px 12px;
+  min-height: 32px;
+  padding: 4px 11px;
   border: 2px solid var(--ink);
   border-radius: var(--r-btn);
   background: var(--card);
   color: var(--ink);
-  font: 600 15px/1 var(--font-head);
+  font: 600 13.5px/1 var(--font-head);
   cursor: pointer;
 }
 
@@ -646,13 +646,13 @@ svg {
 
 .search input {
   width: 100%;
-  min-height: 46px;
+  min-height: 42px;
   padding: 10px 44px 10px 16px;
   border: 2.5px solid var(--ink);
   border-radius: var(--r-btn);
   background: var(--card);
   color: var(--ink);
-  font: 19px/1.2 var(--font-hand);
+  font: 17px/1.2 var(--font-hand);
 }
 
 .search input::placeholder {
@@ -698,7 +698,7 @@ svg {
   padding: 30px 0;
   text-align: center;
   color: var(--ink-soft);
-  font-size: 22px;
+  font-size: 20px;
 }
 
 /* ---------- code ---------- */
@@ -793,7 +793,7 @@ kbd {
   margin-top: 40px;
   border-top: 2px dashed var(--line);
   color: var(--ink-soft);
-  font-size: 17px;
+  font-size: 15.5px;
 }
 
 .footer-inner {
@@ -860,19 +860,19 @@ kbd {
   margin: 0 44px 6px 0;
   padding: 0 0.25em;
   background: linear-gradient(176deg, transparent 6%, var(--page-l, var(--yellow-l)) 11%, var(--page-l, var(--yellow-l)) 88%, transparent 93%);
-  font: 800 23px/1.2 var(--font-head);
+  font: 800 20.5px/1.2 var(--font-head);
 }
 
 .contact-lead {
   margin: 0 0 12px;
   color: var(--ink-soft);
-  font-size: 16px;
+  font-size: 14.5px;
 }
 
 .contact label {
   display: block;
   margin-bottom: 10px;
-  font: 700 15px/1.2 var(--font-head);
+  font: 700 13.5px/1.2 var(--font-head);
 }
 
 .contact input,
@@ -885,7 +885,7 @@ kbd {
   border-radius: var(--r-small);
   background: var(--paper);
   color: var(--ink);
-  font: 16px/1.3 var(--font-hand);
+  font: 14.5px/1.3 var(--font-hand);
 }
 
 .contact input:focus-visible,
@@ -912,7 +912,7 @@ kbd {
 .contact-status {
   min-height: 1.3em;
   margin: 6px 0 0;
-  font-size: 15px;
+  font-size: 13.5px;
   font-weight: 700;
 }
 
@@ -934,7 +934,7 @@ kbd {
   background: var(--card);
   box-shadow: var(--sh-ink-small);
   color: var(--ink);
-  font: 700 20px/1 var(--font-head);
+  font: 700 18px/1 var(--font-head);
   cursor: pointer;
 }
 
@@ -953,7 +953,7 @@ kbd {
   border-radius: var(--r-card);
   background: var(--ink);
   color: var(--paper);
-  font: 600 16px/1.3 var(--font-head);
+  font: 600 14.5px/1.3 var(--font-head);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.25s, transform 0.25s;
@@ -972,7 +972,7 @@ kbd {
   }
 
   body {
-    font-size: 16px;
+    font-size: 14.5px;
   }
 
   .page-head {
@@ -980,11 +980,11 @@ kbd {
   }
 
   .lead {
-    font-size: 18px;
+    font-size: 16px;
   }
 
   .page-head-text.has-art .kicker {
-    font-size: 16px;
+    font-size: 14.5px;
   }
 
 }

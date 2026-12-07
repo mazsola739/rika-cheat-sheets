@@ -85,7 +85,7 @@
   border-radius: 50% 45% 52% 48%;
   background: none;
   color: var(--pen, var(--ink));
-  font: 700 18px/1 var(--font-hand);
+  font: 700 16px/1 var(--font-hand);
   cursor: pointer;
 }
 
@@ -104,7 +104,7 @@
 }
 
 .pg-step {
-  font: 800 22px/1 var(--font-head);
+  font: 800 20px/1 var(--font-head);
 }
 
 .pg-gap {
@@ -120,7 +120,7 @@
 .pager-bottom .pg {
   min-width: 40px;
   height: 40px;
-  font-size: 20px;
+  font-size: 18px;
 }
 
 /* on narrow screens only the arrows at the top (the page number is in the results row), smaller buttons at the bottom */
@@ -138,7 +138,7 @@
     min-width: 32px;
     height: 36px;
     padding: 0 4px;
-    font-size: 18px;
+    font-size: 16px;
   }
 }
 
@@ -150,7 +150,7 @@
   gap: 12px;
   height: 64px;
   margin: 0;
-  font: 800 23px/1 var(--font-head);
+  font: 800 20.5px/1 var(--font-head);
 }
 
 .gh-tape {
@@ -162,7 +162,7 @@
 
 .gh-count {
   color: var(--pen, var(--ink-faint));
-  font: 400 18px/1 var(--font-hand);
+  font: 400 16px/1 var(--font-hand);
 }
 
 .fav-filter[aria-pressed="true"] {
@@ -291,7 +291,7 @@
 
 .win-btn.fav {
   color: var(--ed-muted);
-  font-size: 16px;
+  font-size: 14.5px;
 }
 
 .win-btn.fav[aria-pressed="true"] {
@@ -492,13 +492,13 @@
   background: var(--c);
   clip-path: none;
   transform: none;
-  font: 800 19px/1.1 var(--font-head);
+  font: 800 17px/1.1 var(--font-head);
 }
 
 .cards .gh-count {
   padding-bottom: 6px;
   color: #4d3a26;
-  font: 700 18px/1 var(--font-hand);
+  font: 700 16px/1 var(--font-hand);
 }
 
 /* the card: its two sides in the same cell, rotating when flipped */
@@ -564,7 +564,7 @@
   min-width: 0;
   margin: 0;
   overflow: hidden;
-  font: 800 20px/1.2 var(--font-head);
+  font: 800 18px/1.2 var(--font-head);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -580,7 +580,7 @@
 
 .icard-side {
   color: #c2414b;
-  font: 700 15px/1 var(--font-hand);
+  font: 700 13.5px/1 var(--font-hand);
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
@@ -604,7 +604,7 @@
 
 .icard-btn.fav {
   color: var(--ink-faint);
-  font-size: 16px;
+  font-size: 14.5px;
 }
 
 .icard-btn.fav[aria-pressed="true"] {
@@ -617,12 +617,12 @@
 .icard-more {
   margin: 0;
   color: #13286b;
-  font: 400 18px/var(--lh) var(--font-hand);
+  font: 400 16px/var(--lh) var(--font-hand);
 }
 
 .icard-more {
   color: #2b3655;
-  font-size: 16.5px;
+  font-size: 15px;
 }
 
 .icard-code,
@@ -662,7 +662,7 @@
 
 .icard-face .run-hint {
   margin: 0;
-  font-size: 15px;
+  font-size: 13.5px;
   line-height: var(--lh);
 }
 
@@ -810,7 +810,7 @@
 .run-hint {
   margin-top: 6px;
   color: #5c6b8a;
-  font: 400 15px/1.3 var(--font-hand);
+  font: 400 13.5px/1.3 var(--font-hand);
 }
 
 @media (max-width: 760px) {

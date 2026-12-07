@@ -10,7 +10,7 @@
 }
 
 .progress-label {
-  font: 700 16px/1 var(--font-head);
+  font: 700 14.5px/1 var(--font-head);
 }
 
 .track {
@@ -35,7 +35,7 @@
 }
 
 .total {
-  font: 700 16px/1 var(--font-head);
+  font: 700 14.5px/1 var(--font-head);
   white-space: nowrap;
 }
 
@@ -48,7 +48,7 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  font-size: 18px;
+  font-size: 16px;
 }
 
 .legend li {
@@ -83,7 +83,7 @@
 
 .actions-title {
   margin: 0;
-  font: 800 22px/1.2 var(--font-head);
+  font: 800 20px/1.2 var(--font-head);
 }
 
 .actions-hint {
@@ -104,7 +104,7 @@
 
   .actions .btn {
     padding: 7px 12px;
-    font-size: 15px;
+    font-size: 13.5px;
   }
 }
 
@@ -226,10 +226,10 @@
   gap: 6px;
   padding: 4px 11px 4px 5px;
   border: 2px solid var(--ink);
-  border-radius: 999px;
+  border-radius: var(--r-btn);
   background: color-mix(in srgb, var(--c) var(--pct, 0%), var(--card));
   color: var(--ink);
-  font: 700 15px var(--font-head);
+  font: 700 13.5px var(--font-head);
   cursor: pointer;
   transition: transform 0.15s, box-shadow 0.15s;
 }
@@ -260,10 +260,10 @@
   max-width: 230px;
   padding: 5px 12px;
   border: 2px solid var(--ink);
-  border-radius: 999px;
+  border-radius: var(--r-btn);
   background: var(--card);
   color: var(--ink);
-  font: 600 15px var(--font-head);
+  font: 600 13.5px var(--font-head);
   cursor: pointer;
 }
 
@@ -367,7 +367,7 @@
 
 .stage-banner h2 {
   margin: 4px 0 2px;
-  font: 800 clamp(30px, 4vw, 40px)/1.1 var(--font-head);
+  font: 800 clamp(27px, 4vw, 36px)/1.1 var(--font-head);
 }
 
 .stage-sub {
@@ -380,7 +380,7 @@
   align-items: center;
   justify-content: center;
   gap: 10px;
-  font: 700 15px/1 var(--font-head);
+  font: 700 13.5px/1 var(--font-head);
 }
 
 .mini-bar {
@@ -483,7 +483,7 @@
 
 .topic-title {
   margin: 0;
-  font: 800 20px/1.2 var(--font-head);
+  font: 800 18px/1.2 var(--font-head);
 }
 
 .count {
@@ -587,7 +587,7 @@
 
 .text {
   min-width: 0;
-  font-size: 17.5px;
+  font-size: 16px;
   line-height: 1.25;
 }
 
@@ -611,7 +611,7 @@
   border-radius: 6px 10px 5px 9px;
   background: var(--card);
   color: var(--a);
-  font: 800 15px/1.2 var(--font-head);
+  font: 800 13.5px/1.2 var(--font-head);
   letter-spacing: 0.05em;
   opacity: 0;
   transform: rotate(10deg) scale(0);
@@ -658,7 +658,7 @@
   border-radius: var(--r-btn);
   background: var(--card);
   box-shadow: var(--sh-card);
-  font: 700 22px/1.2 var(--font-head);
+  font: 700 20px/1.2 var(--font-head);
 }
 
 /* ---------- medium width: the same tree, just more compact ---------- */
@@ -679,7 +679,7 @@
   }
 
   .topic-title {
-    font-size: 16px;
+    font-size: 14.5px;
   }
 
   .leaves {
@@ -692,7 +692,7 @@
   }
 
   .text {
-    font-size: 15px;
+    font-size: 13.5px;
   }
 
   .box {
@@ -800,27 +800,27 @@
 /* phones: smaller text, so a line holds a whole thought instead of four words */
 @media (max-width: 640px) {
   .legend {
-    font-size: 16px;
+    font-size: 14.5px;
   }
 
   .actions-title {
-    font-size: 19px;
+    font-size: 17px;
   }
 
   .progress-label,
   .total {
-    font-size: 15px;
+    font-size: 13.5px;
   }
 
   .stage-banner h2 {
-    font-size: 26px;
+    font-size: 23.5px;
   }
 
   .topic-title {
-    font-size: 17px;
+    font-size: 15.5px;
   }
 
   .text {
-    font-size: 15.5px;
+    font-size: 14px;
   }
 }

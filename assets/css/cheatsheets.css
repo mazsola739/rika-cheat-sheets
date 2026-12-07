@@ -51,7 +51,7 @@
   border-bottom: 0;
   border-radius: 14px 16px 0 0 / 12px 14px 0 0;
   background: var(--tint, var(--card));
-  font: 800 19px/1.15 var(--font-head);
+  font: 800 17px/1.15 var(--font-head);
 }
 
 /* covers the card's top border under the tab, so the two look like one piece */
@@ -78,13 +78,13 @@
   border-radius: 7px;
   background: var(--c);
   color: var(--ink);
-  font: 700 16px/1.2 var(--font-code);
+  font: 700 14.5px/1.2 var(--font-code);
   text-align: center;
 }
 
 .sheet-play {
   padding: 1px 9px;
-  border-radius: 999px;
+  border-radius: var(--r-small);
   background: var(--teal-l);
   color: var(--ink);
   font: 700 13px/1.5 var(--font-head);
@@ -102,7 +102,7 @@
   gap: 6px 12px;
   margin: 4px 0 0;
   color: var(--ink-faint);
-  font-size: 16px;
+  font-size: 14.5px;
 }
 
 .sheet-tags {
@@ -117,7 +117,7 @@
 .sheet-open {
   margin-top: auto;
   align-self: flex-end;
-  font: 700 16px/1 var(--font-head);
+  font: 700 14.5px/1 var(--font-head);
   color: var(--a);
 }
 
@@ -144,7 +144,7 @@
   background: var(--card);
   box-shadow: var(--sh-small);
   color: var(--ink);
-  font: 700 16px/1 var(--font-head);
+  font: 700 14.5px/1 var(--font-head);
   text-decoration: none;
   transition: transform 0.15s, background 0.15s;
 }
@@ -180,7 +180,7 @@
   align-items: baseline;
   gap: 0 18px;
   margin: 0;
-  font: 800 clamp(36px, 6vw, 64px)/1.05 var(--font-head);
+  font: 800 clamp(32.5px, 6vw, 57.5px)/1.05 var(--font-head);
 }
 
 .sheet-name {
@@ -203,7 +203,7 @@
 .sheet-head .sheet-intro {
   max-width: 60ch;
   margin-top: 10px;
-  font-size: 20px;
+  font-size: 18px;
 }
 
 .sheet-tools {
@@ -216,7 +216,7 @@
 
 .sheet-count {
   color: var(--ink-faint);
-  font-size: 16px;
+  font-size: 14.5px;
 }
 
 /* ---------- clickable code ---------- */
@@ -226,7 +226,7 @@
   max-width: 100%;
   padding: 1px 6px;
   border-radius: 6px;
-  font-size: 15px;
+  font-size: 13.5px;
   line-height: 1.5;
   white-space: pre-wrap;
   word-break: break-word;
@@ -382,7 +382,7 @@
 
 .tb-title .tb-value {
   color: var(--c);
-  font: 800 17px/1.15 var(--font-head);
+  font: 800 15.5px/1.15 var(--font-head);
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
@@ -568,7 +568,7 @@
 }
 
 .view-blueprint .playground .card-title {
-  font: 800 16px/1.2 var(--font-head);
+  font: 800 14.5px/1.2 var(--font-head);
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
@@ -748,12 +748,12 @@
 }
 
 .bp-hub-icon {
-  font: 700 26px/1 var(--font-code);
+  font: 700 23.5px/1 var(--font-code);
   color: var(--c);
 }
 
 .bp-hub-title {
-  font: 800 24px/1.15 var(--font-head);
+  font: 800 21.5px/1.15 var(--font-head);
   color: #fff;
 }
 
@@ -797,7 +797,7 @@
 
 .bp-label {
   color: var(--n);
-  font: 600 15.5px/1.25 var(--font-head);
+  font: 600 14px/1.25 var(--font-head);
 }
 
 .bp-dash {
@@ -896,7 +896,7 @@
 .pg-range {
   display: grid;
   gap: 2px;
-  font-size: 17px;
+  font-size: 15.5px;
 }
 
 .pg-range input {
@@ -921,7 +921,7 @@
   border: 2px solid var(--ink);
   border-radius: 8px 5px 9px 6px;
   background: hsl(calc(var(--i) * 45) 85% 78%);
-  font: 800 18px/1 var(--font-head);
+  font: 800 16px/1 var(--font-head);
 }
 
 .pg-code .code {
@@ -935,7 +935,7 @@
   grid-template-columns: 44px 1fr auto;
   align-items: center;
   gap: 10px;
-  font-size: 17px;
+  font-size: 15.5px;
 }
 
 .gen-color input {
@@ -957,7 +957,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 17px;
+  font-size: 15.5px;
   cursor: pointer;
 }
 
@@ -1019,7 +1019,7 @@
 
 .gen-label {
   color: var(--ink-faint);
-  font: 600 15px var(--font-code);
+  font: 600 13.5px var(--font-code);
 }
 
 .gen-formats {
@@ -1029,7 +1029,7 @@
 .gen-formats-title {
   margin: 0 0 6px;
   color: var(--ink-soft);
-  font-size: 16px;
+  font-size: 14.5px;
 }
 
 .gen-chips {
@@ -1071,7 +1071,7 @@
   }
 
   .sheet-tab {
-    font-size: 17px;
+    font-size: 15.5px;
     padding: 6px 12px 3px;
   }
 
@@ -1147,10 +1147,10 @@
 /* phones: a smaller intro and tab names */
 @media (max-width: 560px) {
   .sheet-head .sheet-intro {
-    font-size: 17px;
+    font-size: 15.5px;
   }
 
   .sheet-tab {
-    font-size: 15.5px;
+    font-size: 14px;
   }
 }
