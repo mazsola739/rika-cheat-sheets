@@ -737,9 +737,9 @@
 
 /* the wheel's outline: a clean ink ring, no shadow, like the boxes */
 .wf-ring {
-  fill: var(--paper);
-  stroke: var(--ink);
-  stroke-width: 3;
+  /* no dark line around the wheel: the colored slices are its edge */
+  fill: none;
+  stroke: none;
 }
 
 .slice:hover .slice-g,

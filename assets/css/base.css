@@ -246,7 +246,8 @@ svg {
 
 .pic-link:hover img,
 .pic-link:focus-visible img {
-  transform: translateY(-3px) rotate(-1.5deg);
+  /* nothing tilts: the picture just grows a little */
+  transform: scale(1.05);
 }
 
 .pic-link:focus-visible {
