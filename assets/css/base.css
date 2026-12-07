@@ -1023,3 +1023,43 @@ kbd {
     text-decoration: none;
   }
 }
+
+/* ---------- phones: quieter type ----------
+ * On a phone the hand font at desktop sizes shouted over the content: every field, chip and button
+ * was as loud as the text. Here the controls are lower and their labels smaller, so the reading
+ * text leads. :root raises the specificity, so these win over the page files loaded after this one.
+ */
+@media (max-width: 760px) {
+  :root body { font-size: 15px; }
+  :root .kicker { font-size: 14px; }
+  :root .lead { font-size: 16px; }
+
+  /* the search field keeps 16px: a smaller one makes iPhones zoom in on focus */
+  :root .search input { min-height: 40px; padding: 7px 40px 7px 12px; font-size: 16px; border-width: 2px; }
+  :root .search kbd { font-size: 12px; }
+
+  :root .chip { min-height: 30px; padding: 3px 10px; font-size: 13.5px; border-width: 2px; }
+  :root .btn { min-height: 36px; padding: 6px 12px; font-size: 14px; border-width: 2px; }
+
+  /* snippets */
+  :root .result-line, :root .list-head .result-line { font-size: 14px; }
+  :root .pg { min-height: 30px; font-size: 15px; }
+  :root .gh-tape { font-size: 19px; }
+  :root .gh-count { font-size: 15px; }
+
+  /* cheat sheets */
+  :root .sheet-tab-title { font-size: 14.5px; }
+  :root .sheet-intro { font-size: 15px; line-height: 1.5; }
+  :root .sheet-open { font-size: 14.5px; }
+
+  /* roadmap */
+  :root .hl { font-size: 17px; }
+  :root .actions-hint, :root .stage-sub { font-size: 14.5px; }
+  :root .topic-title { font-size: 15.5px; }
+  :root .end { font-size: 18px; }
+
+  /* principles */
+  :root .side-toggle { font-size: 16px; }
+  :root .cat-group-title { font-size: 18px; }
+  :root .cat-group-desc { font-size: 15px; }
+}
