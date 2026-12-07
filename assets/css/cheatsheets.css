@@ -16,9 +16,11 @@
   transition: transform 0.15s, box-shadow 0.15s;
 }
 
-.sheet-card:hover {
-  transform: translate(-2px, -2px) rotate(-0.4deg);
-  box-shadow: var(--sh-card);
+/* hover: the folder lifts straight up, no tilt */
+.sheet-card:hover,
+.sheet-card:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: var(--sh-lift);
   text-decoration: none;
 }
 
@@ -33,23 +35,24 @@
 .sheet-card {
   /* the folder gets a very faint tint of its own color */
   --tint: color-mix(in srgb, var(--c) 26%, var(--card));
-  border-top-left-radius: 4px;
+  border-color: var(--a);
+  border-top-left-radius: 0;
   background: var(--tint);
 }
 
 .sheet-tab {
   position: absolute;
-  left: -2.5px;
+  left: calc(-1 * var(--border));
   bottom: calc(100% - 1px);
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  max-width: calc(100% + 5px);
+  max-width: calc(100% + 2 * var(--border));
   margin: 0;
   padding: 7px 16px 4px;
-  border: 2.5px solid var(--ink);
+  border: var(--border) solid var(--a);
   border-bottom: 0;
-  border-radius: 14px 16px 0 0 / 12px 14px 0 0;
+  border-radius: var(--r-card) var(--r-card) 0 0;
   background: var(--tint, var(--card));
   font: 800 17px/1.15 var(--font-head);
 }
@@ -139,10 +142,9 @@
   width: fit-content;
   margin-bottom: 16px;
   padding: 8px 16px 7px 12px;
-  border: 2.2px solid var(--ink);
+  border: var(--border) solid var(--ink);
   border-radius: var(--r-btn);
   background: var(--card);
-  box-shadow: var(--sh-small);
   color: var(--ink);
   font: 700 14.5px/1 var(--font-head);
   text-decoration: none;
@@ -259,7 +261,8 @@
   background-size: 22px 22px;
   border: 1px solid #0b1020;
   border-radius: var(--r-card);
-  box-shadow: var(--sh-card);
+  /* a soft shadow on the desk, no hard offset */
+  box-shadow: 0 14px 30px -18px rgba(20, 30, 25, 0.55);
 }
 
 /* ---------- drafting desk: the sheet lies on a gridded drawing table ---------- */
@@ -490,16 +493,20 @@
   align-items: center;
 }
 
-/* striped, outlined title: pastel color on the dark sheet, deeper color on the light paper */
+/* striped, outlined title in a condensed stencil face, like the lettering on a technical drawing */
 .view-blueprint .sheet-name {
   --stripe: var(--c);
+  font-family: "Big Shoulders Stencil Display", var(--font-title);
+  font-weight: 800;
+  font-size: clamp(42px, 8.5vw, 74px);
+  line-height: 1;
   color: transparent;
-  -webkit-text-stroke: 2px var(--stripe);
+  -webkit-text-stroke: 1.6px var(--stripe);
   background: repeating-linear-gradient(-45deg, var(--stripe) 0 2px, transparent 2px 6px);
   -webkit-background-clip: text;
   background-clip: text;
   text-shadow: none;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
 }
 
@@ -735,8 +742,8 @@
   place-items: center;
   min-height: 130px;
   padding: 16px;
-  border: 2.5px solid var(--c);
-  border-radius: 14px;
+  border: var(--border) solid var(--c);
+  border-radius: var(--r-card);
   outline: 2px dashed color-mix(in srgb, var(--c) 60%, transparent);
   outline-offset: 6px;
   background: #1b2440;
@@ -919,7 +926,7 @@
   min-height: var(--h);
   padding: 4px 8px;
   border: 2px solid var(--ink);
-  border-radius: 8px 5px 9px 6px;
+  border-radius: var(--r-btn);
   background: hsl(calc(var(--i) * 45) 85% 78%);
   font: 800 16px/1 var(--font-head);
 }

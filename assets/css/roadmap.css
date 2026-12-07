@@ -18,8 +18,8 @@
   flex: 1;
   height: 18px;
   overflow: hidden;
-  border: 2.2px solid var(--ink);
-  border-radius: var(--r-small);
+  border: var(--border) solid var(--ink);
+  border-radius: 999px;
   background: var(--rainbow);
 }
 
@@ -65,10 +65,9 @@
 /* a slim bar, as wide as the road below it: the progress, then the legend and a fold-out Save & download */
 .actions-box {
   padding: 10px 16px;
-  border: 2px solid var(--ink);
+  border: var(--border) solid var(--page);
   border-radius: var(--r-card);
   background: var(--card);
-  box-shadow: var(--sh-card);
 }
 
 .actions-foot {
@@ -113,10 +112,23 @@
   z-index: 5;
   width: min(440px, calc(100vw - 32px));
   padding: 12px 14px;
-  border: 2px solid var(--ink);
+  border: var(--border) solid var(--page);
   border-radius: var(--r-card);
   background: var(--card);
-  box-shadow: var(--sh-card);
+  box-shadow: var(--sh-lift);
+}
+
+/* phones: the button sits on the left, so the panel opens under the whole bar instead of off the screen */
+@media (max-width: 640px) {
+  .save-menu {
+    position: static;
+  }
+
+  .save-panel {
+    left: var(--gutter);
+    right: var(--gutter);
+    width: auto;
+  }
 }
 
 .actions-hint {
@@ -242,10 +254,9 @@
   gap: 8px 12px;
   margin: 18px auto 8px;
   padding: 7px 10px;
-  border: 2px solid var(--ink);
+  border: var(--border) solid var(--page);
   border-radius: var(--r-card);
   background: color-mix(in srgb, var(--card) 94%, transparent);
-  box-shadow: var(--sh-ink-small);
   backdrop-filter: blur(4px);
 }
 
@@ -265,7 +276,7 @@
   align-items: center;
   gap: 6px;
   padding: 4px 11px 4px 5px;
-  border: 2px solid var(--ink);
+  border: var(--border) solid var(--a);
   border-radius: var(--r-btn);
   background: color-mix(in srgb, var(--c) var(--pct, 0%), var(--card));
   color: var(--ink);
@@ -277,7 +288,7 @@
 .jump-stage:hover,
 .jump-stage:focus-visible {
   transform: translateY(-1px);
-  box-shadow: var(--sh-ink-small);
+  box-shadow: var(--sh-ink-hover);
 }
 
 .jump-num {
@@ -285,7 +296,7 @@
   place-items: center;
   width: 22px;
   height: 22px;
-  border-radius: 50%;
+  border-radius: var(--r-small);
   background: var(--a);
   color: #fff;
   font-size: 13px;
@@ -293,7 +304,6 @@
 
 .jump-stage.is-current {
   background: var(--c);
-  box-shadow: var(--sh-ink-small);
 }
 
 .jump-topic {
@@ -322,7 +332,6 @@
     min-width: 0;
     padding: 6px;
     border-radius: var(--r-card);
-    box-shadow: var(--sh-ink-small);
   }
 
   .jump-stages {
@@ -392,9 +401,8 @@
   padding: 12px 26px 14px;
   text-align: center;
   background: var(--card);
-  border: 2.5px solid var(--ink);
+  border: var(--border) solid var(--a);
   border-radius: var(--r-card);
-  box-shadow: var(--sh-card);
 }
 
 .stage-kicker {
@@ -427,8 +435,8 @@
   width: 160px;
   height: 11px;
   overflow: hidden;
-  border: 2px solid var(--ink);
-  border-radius: 6px 4px 7px 3px;
+  border: var(--border) solid var(--a);
+  border-radius: 999px;
   background: var(--card);
 }
 
@@ -506,19 +514,30 @@
   padding: 12px 14px 10px;
   text-align: center;
   background: color-mix(in srgb, var(--c) var(--pct, 25%), var(--card));
-  border: 3px solid var(--ink);
+  border: var(--border) solid var(--a);
   border-radius: var(--r-card);
-  box-shadow: var(--sh-card);
   transition: background 0.4s ease;
 }
 
+/* the number sits in front of the title, like the group badges on the principles page */
+.topic {
+  grid-template-columns: auto auto;
+  justify-content: center;
+  align-items: center;
+  column-gap: 8px;
+}
+
 .topic .badge {
-  position: absolute;
-  top: -14px;
-  left: -14px;
-  width: 28px;
-  height: 28px;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--r-small);
+  background: var(--a);
+  color: #fff;
   font-size: 14px;
+}
+
+.topic .count {
+  grid-column: 1 / -1;
 }
 
 .topic-title {
@@ -554,9 +573,8 @@
   max-width: 100%;
   padding: 6px 10px 6px 8px;
   background: var(--card);
-  border: 2.2px solid var(--ink);
-  border-radius: var(--r-small);
-  box-shadow: var(--sh-small);
+  border: var(--border) solid var(--ink);
+  border-radius: var(--r-btn);
   cursor: pointer;
   transition: background 0.2s, transform 0.1s;
 }
@@ -568,7 +586,6 @@
 .level-extra.leaf label {
   border-style: dashed;
   border-color: var(--ink-faint);
-  box-shadow: none;
 }
 
 .leaf input {
@@ -594,7 +611,7 @@
   place-items: center;
   width: 20px;
   height: 20px;
-  border: 2.2px solid var(--ink);
+  border: var(--border) solid var(--ink);
   border-radius: var(--r-small);
   background: var(--card);
 }
@@ -647,8 +664,8 @@
   top: -16px;
   right: -16px;
   padding: 2px 9px;
-  border: 2.5px solid var(--a);
-  border-radius: 6px 10px 5px 9px;
+  border: var(--border) solid var(--a);
+  border-radius: var(--r-small);
   background: var(--card);
   color: var(--a);
   font: 800 13.5px/1.2 var(--font-head);
@@ -694,10 +711,9 @@
   width: fit-content;
   margin: 48px auto 0;
   padding: 10px 28px;
-  border: 2.5px solid var(--ink);
-  border-radius: var(--r-btn);
+  border: var(--border) solid var(--page);
+  border-radius: var(--r-card);
   background: var(--card);
-  box-shadow: var(--sh-card);
   font: 700 20px/1.2 var(--font-head);
 }
 

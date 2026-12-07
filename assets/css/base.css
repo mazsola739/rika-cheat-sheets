@@ -70,12 +70,15 @@
   --page-l: var(--yellow-l);
   --page: var(--ink);
 
-  /* one box language for the whole site */
-  --sh-card: 4px 5px 0 var(--shadow);
-  --sh-ink: 3px 4px 0 var(--shadow);
-  --sh-ink-hover: 4px 6px 0 var(--shadow);
-  --sh-ink-small: 2px 3px 0 var(--shadow);
-  --sh-small: 2px 3px 0 var(--shadow);
+  /* one box language for the whole site: a clean, evenly rounded box with a 2px border and no offset shadow
+   * (the reference is the group box under the principles wheel); a very soft lift only on hover */
+  --sh-card: none;
+  --sh-ink: none;
+  --sh-ink-hover: 0 6px 14px -8px var(--shadow);
+  --sh-ink-small: none;
+  --sh-small: none;
+  --sh-lift: 0 8px 18px -10px var(--shadow);
+  --border: 2px;
 
   /* plain type for the text and the controls; the handwriting is kept for the titles (and the pictures) */
   --font-hand: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -83,9 +86,9 @@
   --font-title: "Shantell Sans", "Segoe Print", system-ui, sans-serif;
   --font-code: ui-monospace, "Cascadia Code", "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
 
-  --r-card: 20px 8px 18px 10px / 10px 18px 8px 20px;
-  --r-btn: 14px 6px 12px 7px / 7px 12px 6px 14px;
-  --r-small: 6px 9px 5px 8px / 8px 5px 9px 6px;
+  --r-card: 12px;
+  --r-btn: 8px;
+  --r-small: 6px;
   --wrap: 1180px;
   --gutter: 24px;
 
@@ -483,9 +486,8 @@ svg {
 .card {
   position: relative;
   background: var(--card);
-  border: 2.5px solid var(--ink);
+  border: var(--border) solid var(--ink);
   border-radius: var(--r-card);
-  box-shadow: var(--sh-card);
   padding: 14px 16px 14px;
 }
 
@@ -523,26 +525,25 @@ svg {
   gap: 8px;
   min-height: 38px;
   padding: 7px 14px;
-  border: 2.5px solid var(--ink);
+  border: var(--border) solid var(--ink);
   border-radius: var(--r-btn);
   background: var(--card);
-  box-shadow: var(--sh-ink);
   color: var(--ink);
   font: 700 14.5px/1.1 var(--font-head);
   text-decoration: none;
   cursor: pointer;
-  transition: transform 0.1s, box-shadow 0.1s;
+  transition: transform 0.12s, box-shadow 0.12s, background-color 0.12s;
 }
 
 .btn:hover {
-  transform: translate(-1px, -1px);
+  transform: translateY(-1px);
   box-shadow: var(--sh-ink-hover);
   text-decoration: none;
 }
 
 .btn:active {
-  transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0 var(--ink);
+  transform: none;
+  box-shadow: none;
 }
 
 .btn[disabled] {
@@ -650,7 +651,7 @@ svg {
   width: 100%;
   min-height: 42px;
   padding: 10px 44px 10px 16px;
-  border: 2.5px solid var(--ink);
+  border: var(--border) solid var(--ink);
   border-radius: var(--r-btn);
   background: var(--card);
   color: var(--ink);
@@ -845,10 +846,10 @@ kbd {
   max-height: calc(100svh - 24px);
   padding: 20px 22px 14px;
   overflow: hidden;
-  border: 2.5px solid var(--ink);
+  border: var(--border) solid var(--ink);
   border-radius: var(--r-card);
   background: var(--card);
-  box-shadow: var(--sh-ink-hover);
+  box-shadow: var(--sh-lift);
   color: var(--ink);
   font-family: var(--font-hand);
 }

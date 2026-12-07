@@ -99,8 +99,9 @@ doesn’t run Jekyll on it; the files go out as they are.
 Snippets 1–127 come from the [30 seconds of code](https://www.30secondsofcode.org/) project
 ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), via Fatos Morina’s collection.
 Snippets 128–167 were written for this site.
-Fonts: [Nunito](https://fonts.google.com/specimen/Nunito) and
-[Shantell Sans](https://fonts.google.com/specimen/Shantell+Sans) (Google Fonts, OFL).
+Fonts: [Nunito](https://fonts.google.com/specimen/Nunito),
+[Shantell Sans](https://fonts.google.com/specimen/Shantell+Sans) and, for the cheat sheet titles,
+[Big Shoulders Stencil Display](https://fonts.google.com/specimen/Big+Shoulders+Stencil+Display) (Google Fonts, OFL).
 
 ## License
 

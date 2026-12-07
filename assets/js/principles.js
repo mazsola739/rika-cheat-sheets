@@ -251,11 +251,10 @@
         stop(1, mixHex(main, ink, 0.22)));
     }));
 
-    // the wheel's ink-lined outline and offset shadow (under the slices), like the cards'. The line sits
+    // the wheel's ink-lined outline (under the slices), clean like the boxes, no offset shadow. The line sits
     // a little outside the slices: their paper-colored dividers reach 2 units past R, and when the line
     // sat right on that edge they covered half of it, so it looked thin and broken
     const frame = svg('g', { class: 'wheel-frame', 'aria-hidden': 'true' },
-      svg('circle', { class: 'wf-shadow', r: R + 5, cx: 5, cy: 6 }),
       svg('circle', { class: 'wf-ring', r: R + 5 }));
 
     root.append(defs, frame, slices, icons, center);
