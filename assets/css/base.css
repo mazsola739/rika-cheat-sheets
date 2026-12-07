@@ -22,38 +22,46 @@
   --code-bg: #f6f2e8;
   /*
    * The site palette: the eight colors of the principles wheel. Every other color on the site comes
-   * from these: -l = light felt-tip highlight, plain = the paint itself, -d = dark, readable on paper.
+   * from these: -t = pale tint, -l = light felt-tip highlight, -m = the paint itself, plain = the ink shade, readable on paper.
    * The same eight live in common.js (Rika.COLORS) for the pages that color things from JavaScript.
    */
-  --orange-l: #ffc092;
-  --orange-m: #ff7a1a;
-  --orange: #c2560b;
-  --yellow-l: #ffe385;
-  --yellow-m: #ffc300;
-  --yellow: #8a6a00;
-  --green-l: #9ee4b3;
-  --green-m: #2ec45a;
-  --green: #17803a;
-  --teal-l: #91ddd6;
-  --teal-m: #12b5a6;
-  --teal: #0b7a70;
-  --blue-l: #9dcaff;
+  --orange-t: #fff0e2;
+  --orange-l: #ffc48f;
+  --orange-m: #ff8a1f;
+  --orange: #ab5200;
+  --yellow-t: #fff7e1;
+  --yellow-l: #ffe08c;
+  --yellow-m: #ffc21a;
+  --yellow: #8a6500;
+  --green-t: #e2f7ea;
+  --green-l: #90e2ae;
+  --green-m: #22c55e;
+  --green: #157b3b;
+  --teal-t: #e0f6f9;
+  --teal-l: #87dcea;
+  --teal-m: #0fb8d4;
+  --teal: #0a7688;
+  --blue-t: #e4f0ff;
+  --blue-l: #96c7ff;
   --blue-m: #2e8fff;
-  --blue: #1a5fb8;
-  --indigo-l: #b2abf9;
-  --indigo-m: #5b4cf0;
-  --indigo: #3a2db0;
-  --purple-l: #d4a5f5;
-  --purple-m: #a13ee8;
-  --purple: #6e1fa8;
-  --pink-l: #f8a4c9;
+  --blue: #0066db;
+  --indigo-t: #eceaff;
+  --indigo-l: #b4aeff;
+  --indigo-m: #6a5cff;
+  --indigo: #5a4aff;
+  --purple-t: #f4e9fe;
+  --purple-l: #d4aafb;
+  --purple-m: #a855f7;
+  --purple: #932cf5;
+  --pink-t: #fde6f0;
+  --pink-l: #f89ec6;
   --pink-m: #f03c8c;
-  --pink: #a81e5c;
+  --pink: #d01065;
   --red: #c92a2a;
 
   --must: var(--yellow-m);
   --good: var(--orange-m);
-  --rainbow: linear-gradient(90deg, #ff7a1a, #ffc300, #2ec45a, #12b5a6, #2e8fff, #5b4cf0, #a13ee8, #f03c8c);
+  --rainbow: linear-gradient(90deg, #ff8a1f, #ffc21a, #22c55e, #0fb8d4, #2e8fff, #6a5cff, #a855f7, #f03c8c);
 
   --c: var(--yellow-l);
   --a: #2b2a28;
@@ -181,13 +189,13 @@ svg {
   box-decoration-break: clone;
 }
 
-.rainbow-word span:nth-child(8n + 1) { color: #e03131; }
-.rainbow-word span:nth-child(8n + 2) { color: var(--orange-m); }
-.rainbow-word span:nth-child(8n + 3) { color: var(--yellow-m); }
-.rainbow-word span:nth-child(8n + 4) { color: var(--green); }
-.rainbow-word span:nth-child(8n + 5) { color: #0c8599; }
-.rainbow-word span:nth-child(8n + 6) { color: var(--blue); }
-.rainbow-word span:nth-child(8n + 7) { color: var(--indigo-m); }
+.rainbow-word span:nth-child(8n + 1) { color: var(--orange); }
+.rainbow-word span:nth-child(8n + 2) { color: var(--yellow); }
+.rainbow-word span:nth-child(8n + 3) { color: var(--green); }
+.rainbow-word span:nth-child(8n + 4) { color: var(--teal); }
+.rainbow-word span:nth-child(8n + 5) { color: var(--blue); }
+.rainbow-word span:nth-child(8n + 6) { color: var(--indigo); }
+.rainbow-word span:nth-child(8n + 7) { color: var(--purple); }
 .rainbow-word span:nth-child(8n + 8) { color: var(--pink); }
 
 /* ---------- navigation ----------
@@ -696,7 +704,7 @@ svg {
 
 .level-beginner { color: var(--green); }
 .level-intermediate { color: var(--orange); }
-.level-advanced { color: var(--indigo-m); }
+.level-advanced { color: var(--indigo); }
 
 .empty {
   padding: 30px 0;
@@ -765,7 +773,7 @@ kbd {
   background: var(--yellow-l);
 }
 
-.tok-k { color: var(--indigo-m); }
+.tok-k { color: var(--indigo); }
 .tok-s { color: var(--green); }
 .tok-n { color: var(--orange); }
 .tok-c { color: #8a8579; font-style: italic; }

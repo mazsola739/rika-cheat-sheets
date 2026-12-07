@@ -7,6 +7,8 @@
  *  - label: the English text shown for the item
  *  - level: 'must' = must know (default), 'good' = good to know, 'extra' = optional extra
  *
+ * Stage colors come from the site palette (common.js): the light felt-tip shade and the ink shade.
+ *
  * Keep the topic id and the item keys stable: the saved checkmarks are tied to them
  * ("topic.key", e.g. "css.flexbox"). If you rename a key, the old checkmark is lost.
  */
@@ -18,8 +20,8 @@ window.ROADMAP = {
       id: 'basics',
       title: 'Basics',
       subtitle: 'Where it all started · HTML, CSS, JavaScript',
-      color: '#9ee4b3',
-      accent: '#17803a',
+      color: window.Rika.COLORS.green.light,
+      accent: window.Rika.COLORS.green.ink,
       topics: [
         {
           id: 'web',
@@ -100,8 +102,8 @@ window.ROADMAP = {
       id: 'typescript',
       title: 'TypeScript & tooling',
       subtitle: 'Safer code, smoother work · types, builds, packages',
-      color: '#ffc092',
-      accent: '#c2560b',
+      color: window.Rika.COLORS.orange.light,
+      accent: window.Rika.COLORS.orange.ink,
       topics: [
         {
           id: 'ts',
@@ -183,8 +185,8 @@ window.ROADMAP = {
       id: 'react',
       title: 'React',
       subtitle: 'The main line · components, hooks, state',
-      color: '#9dcaff',
-      accent: '#1a5fb8',
+      color: window.Rika.COLORS.blue.light,
+      accent: window.Rika.COLORS.blue.ink,
       topics: [
         {
           id: 'react-basics',
@@ -286,8 +288,8 @@ window.ROADMAP = {
       id: 'detours',
       title: 'Detours',
       subtitle: 'Sometimes I wandered off · Next.js, Angular, mobile and desktop apps',
-      color: '#f8a4c9',
-      accent: '#a81e5c',
+      color: window.Rika.COLORS.pink.light,
+      accent: window.Rika.COLORS.pink.ink,
       topics: [
         {
           id: 'next',
@@ -326,8 +328,8 @@ window.ROADMAP = {
       id: 'fullstack',
       title: 'Node.js → fullstack',
       subtitle: 'The server side · Node.js, Express, databases, deployment',
-      color: '#d4a5f5',
-      accent: '#6e1fa8',
+      color: window.Rika.COLORS.purple.light,
+      accent: window.Rika.COLORS.purple.ink,
       topics: [
         {
           id: 'node',

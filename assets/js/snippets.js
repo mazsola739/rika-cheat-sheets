@@ -15,7 +15,7 @@
 (() => {
   'use strict';
 
-  const { h, t, addStrings, store, highlight, copyText, normalize, bindSearchShortcut } = window.Rika;
+  const { h, t, addStrings, store, highlight, copyText, normalize, bindSearchShortcut, COLORS } = window.Rika;
   const SOURCE = 'snippets/snippets.js';
   const FAV_KEY = 'rika-cheat-sheets:snippets:favorites';
 
@@ -76,14 +76,14 @@
   /* Order and colour of the categories (highlighter). */
   const CATEGORIES = {
     // the light felt-tip shades of the site palette (common.js)
-    array: '#9ee4b3',
-    string: '#ffc092',
-    number: '#ffe385',
-    date: '#b2abf9',
-    dom: '#9dcaff',
-    object: '#f8a4c9',
-    function: '#91ddd6',
-    type: '#d4a5f5',
+    array: COLORS.green.light,
+    string: COLORS.orange.light,
+    number: COLORS.yellow.light,
+    date: COLORS.indigo.light,
+    dom: COLORS.blue.light,
+    object: COLORS.pink.light,
+    function: COLORS.teal.light,
+    type: COLORS.purple.light,
     node: '#c8eaa0',
     misc: '#ced4da',
   };

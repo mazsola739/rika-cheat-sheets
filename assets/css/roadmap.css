@@ -233,7 +233,7 @@
 }
 
 .minimap .mm-view {
-  fill: rgba(28, 126, 214, 0.08);
+  fill: color-mix(in srgb, var(--blue-m) 8%, transparent);
   stroke: var(--blue);
   stroke-width: 1.4px;
   stroke-dasharray: 4 3;

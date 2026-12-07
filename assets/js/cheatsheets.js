@@ -11,7 +11,9 @@
 
   const { h, svg, t, addStrings, highlight, copyText, codeBlock, normalize, bindSearchShortcut, PALETTE } = window.Rika;
   const SHEETS = window.CHEATSHEETS;
-  const NEON = window.Rika.RAINBOW;
+  // the glowing lines on the navy board: the palette's light shades, readable as text on the dark board
+  const NEON = window.Rika.COLOR_LIST.map((col) => col.light);
+  const C = window.Rika.COLORS;
 
   addStrings({
     'cs.docTitle': 'Cheat sheets · Rika cheat sheets',
@@ -239,7 +241,7 @@
       stage.style.cssText = `display:${cfg.display};gap:${gap}px;` +
         Object.entries(state).map(([prop, value]) => `${prop}:${value}`).join(';');
       stage.replaceChildren(...Array.from({ length: count }, (_, i) =>
-        h('span', { class: 'pg-item', style: `--i:${i % 8};--w:${44 + (i % 3) * 22}px;--h:${40 + ((i + 1) % 3) * 18}px` }, String(i + 1))));
+        h('span', { class: 'pg-item', style: `--pg:${NEON[i % NEON.length]};--w:${44 + (i % 3) * 22}px;--h:${40 + ((i + 1) % 3) * 18}px` }, String(i + 1))));
       const css = `.container {\n  display: ${cfg.display};\n${Object.entries(state).map(([p, v]) => `  ${p}: ${v};`).join('\n')}\n  gap: ${gap}px;\n}`;
       codeHost.replaceChildren(codeBlock(css, { lang: 'css', label: t('cs.pgCode') }));
     };
@@ -293,11 +295,11 @@
       name: 'Color picker & background pattern',
       className: '.box',
       controls: [
-        { key: 'color', type: 'color', label: 'Color', value: '#7048e8' },
+        { key: 'color', type: 'color', label: 'Color', value: C.indigo.main },
         { key: 'alpha', type: 'range', label: 'Opacity', min: 0, max: 100, value: 100, unit: '%' },
         { key: 'pattern', type: 'pick', label: 'Pattern', options: ['none', 'stripes', 'dots', 'checks', 'grid'], value: 'stripes' },
         { key: 'size', type: 'range', label: 'Pattern size', min: 8, max: 64, value: 28, unit: 'px' },
-        { key: 'bg', type: 'color', label: 'Base color', value: '#fff4e6' },
+        { key: 'bg', type: 'color', label: 'Base color', value: C.orange.tint },
       ],
       rules(s) {
         const c = withAlpha(s.color, s.alpha);
@@ -331,10 +333,10 @@
       controls: [
         { key: 'type', type: 'pick', label: 'Type', options: ['linear', 'radial', 'conic'], value: 'linear' },
         { key: 'angle', type: 'range', label: 'Angle', min: 0, max: 360, value: 135, unit: 'deg' },
-        { key: 'c1', type: 'color', label: 'Color 1', value: '#ff6b6b' },
-        { key: 'c2', type: 'color', label: 'Color 2', value: '#ffd43b' },
+        { key: 'c1', type: 'color', label: 'Color 1', value: C.pink.main },
+        { key: 'c2', type: 'color', label: 'Color 2', value: C.yellow.main },
         { key: 'three', type: 'check', label: 'Third color', value: true },
-        { key: 'c3', type: 'color', label: 'Color 3', value: '#4dabf7' },
+        { key: 'c3', type: 'color', label: 'Color 3', value: C.blue.main },
       ],
       rules(s) {
         const colors = [s.c1, s.c2, ...(s.three ? [s.c3] : [])].join(', ');
@@ -373,7 +375,7 @@
       controls: [
         { key: 'width', type: 'range', label: 'Width', min: 0, max: 16, value: 4, unit: 'px' },
         { key: 'style', type: 'pick', label: 'Style', options: ['solid', 'dashed', 'dotted', 'double', 'groove', 'ridge'], value: 'dashed' },
-        { key: 'color', type: 'color', label: 'Color', value: '#1c7ed6' },
+        { key: 'color', type: 'color', label: 'Color', value: C.blue.ink },
         { key: 'tl', type: 'range', label: 'Top left corner', min: 0, max: 90, value: 30, unit: 'px' },
         { key: 'tr', type: 'range', label: 'Top right corner', min: 0, max: 90, value: 8, unit: 'px' },
         { key: 'br', type: 'range', label: 'Bottom right corner', min: 0, max: 90, value: 30, unit: 'px' },
@@ -398,7 +400,7 @@
       className: '.btn',
       preview: 'button',
       controls: [
-        { key: 'bg', type: 'color', label: 'Background', value: '#ffa94d' },
+        { key: 'bg', type: 'color', label: 'Background', value: C.orange.main },
         { key: 'fg', type: 'color', label: 'Text', value: '#2b2a28' },
         { key: 'font', type: 'range', label: 'Font size', min: 12, max: 30, value: 18, unit: 'px' },
         { key: 'py', type: 'range', label: 'Padding top/bottom', min: 4, max: 30, value: 10, unit: 'px' },

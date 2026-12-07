@@ -86,11 +86,17 @@
     const [x, y] = [p(a), p(b)];
     return `#${x.map((v, k) => Math.round(v + (y[k] - v) * t).toString(16).padStart(2, '0')).join('')}`;
   };
-  /* the slices in the group's color, alternating slightly lighter/darker */
-  const sliceColor = (i) => mixHex(palOf(i).main, palOf(i).ink, i % 2 ? 0.18 : 0.04);
-  const lightColor = (i) => mixHex(palOf(i).tint, palOf(i).main, i % 2 ? 0.28 : 0.12);
-  /* group color (boxes, arrows, numbers): the main color one shade deeper, so it is readable on paper */
-  const GROUP_COLORS = Object.fromEntries(GROUP_KEYS.map((key) => [key, mixHex(PAL[key].main, PAL[key].ink, 0.45)]));
+  /* a principle's accent (text, side line) is its group's ink; its highlight is the pale tint or light shade, alternating */
+  const sliceColor = (i) => palOf(i).ink;
+  const lightColor = (i) => mixHex(palOf(i).tint, palOf(i).light, i % 2 ? 0.6 : 0.3);
+  /* group color (boxes, arrows, numbers): the palette's ink shade, readable on paper */
+  const GROUP_COLORS = Object.fromEntries(GROUP_KEYS.map((key) => [key, PAL[key].ink]));
+  /* the label on a slice: white on the deep colors, dark ink on the bright ones (white would be too faint there) */
+  const DARK_LABEL = new Set(['orange', 'yellow', 'green', 'teal']);
+  const labelOn = (key) => {
+    const dark = DARK_LABEL.has(Object.keys(window.Rika.COLORS)[PALETTE.indexOf(PAL[key])]);
+    return dark ? '--label:#2b2a28;--halo:rgba(255,255,255,0.25)' : '--label:#fff;--halo:rgba(0,0,0,0.18)';
+  };
   const indexOf = (id) => CARDS.findIndex((card) => card.id === id);
   const sideLabel = (card) => {
     const big = card.big;
@@ -156,12 +162,6 @@
     return m ? [m[1], m[2]] : [name];
   };
 
-  // a light base color (the sunny yellow) is too pale under a white label
-  const isLight = (hex) => {
-    const n = parseInt(hex.slice(1), 16);
-    return 0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255) > 170;
-  };
-
   // the category icons on the wheel's inner ring (24×24 line drawings)
   const GROUP_ICONS = {
     core: 'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z',
@@ -204,7 +204,7 @@
         tabindex: key === focusKey ? '0' : '-1',
         'aria-label': `${gi + 1}. ${name}`,
       },
-      svg('g', { class: 'slice-g', style: `--slice:url(#wg-out-${key});--inner:${PAL[key].tint};--g:${GROUP_COLORS[key]};--dx:${f1(dx)}px;--dy:${f1(dy)}px` },
+      svg('g', { class: 'slice-g', style: `--slice:url(#wg-out-${key});--inner:${PAL[key].tint};--g:${GROUP_COLORS[key]};${labelOn(key)};--dx:${f1(dx)}px;--dy:${f1(dy)}px` },
         svg('path', { class: 's-out', d: sectorPath(R1, R, a0, a0 + STEP) }),
         svg('path', { class: 's-in', d: sectorPath(R0, R1, a0, a0 + STEP) }),
         svg('text', {
@@ -236,19 +236,17 @@
       svg('text', { class: 'center-count', y: 36, 'text-anchor': 'middle' }, t('pr.wheelCount', { n: N })));
 
     /*
-     * One color family per category: the slice goes from its pure color to a slightly deeper one
-     * at the rim, the inner ring is the pale tint of the same color, and the badge, icon, box and
-     * arrow all share the same deep shade. Shape: ink-lined outline and offset shadow, like the
-     * page's cards, and the number badge is the same rounded square as next to the boxes.
+     * One color family per category: the slice is its pure main color (a touch lighter toward the
+     * center, never darkened), the inner ring is the pale tint of the same color, and the badge, icon,
+     * box and arrow all share the palette's ink shade.
      */
     const stop = (offset, color) => svg('stop', { offset: String(offset), 'stop-color': color });
     const defs = svg('defs', {}, GROUP_KEYS.map((key) => {
-      const { ink } = PAL[key];
-      // every slice label is white, so a light color (the sunny yellow) is deepened to a mustard first
-      const main = isLight(PAL[key].main) ? mixHex(PAL[key].main, ink, 0.3) : PAL[key].main;
+      const { main } = PAL[key];
       return svg('radialGradient', { id: `wg-out-${key}`, gradientUnits: 'userSpaceOnUse', cx: 0, cy: 0, r: R },
-        stop((R1 / R).toFixed(3), mixHex(main, '#ffffff', 0.08)),
-        stop(1, mixHex(main, ink, 0.22)));
+        stop((R1 / R).toFixed(3), mixHex(main, '#ffffff', 0.1)),
+        stop(0.75, main),
+        stop(1, main));
     }));
 
     // the wheel's ink-lined outline (under the slices), clean like the boxes, no offset shadow. The line sits

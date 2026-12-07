@@ -54,7 +54,8 @@
   const PAPER = '#fbf8f1';
   const CARD = '#fffdf8';
   const GRAY_HL = '#e6e2d8';
-  const TITLE_COLORS = ['#e03131', '#f76707', '#f59f00', '#2f9e44', '#0c8599', '#1c7ed6', '#7048e8', '#d6336c'];
+  // the rainbow title letters on the exported picture: the palette's ink shades, readable on paper
+  const TITLE_COLORS = window.Rika.COLOR_LIST.map((col) => col.ink);
 
   /* ---------- data ---------- */
 
@@ -657,7 +658,7 @@
     ctx.font = FONTS.small;
     let lx = margin;
     const ly = 220;
-    for (const [level, color] of [['must', '#ffd43b'], ['good', '#ffa94d'], ['extra', null]]) {
+    for (const [level, color] of [['must', window.Rika.COLORS.yellow.main], ['good', window.Rika.COLORS.orange.main], ['extra', null]]) {
       const label = t(`rm.level.${level}`);
       ctx.beginPath();
       ctx.arc(lx + 6, ly + 11, 5.5, 0, Math.PI * 2);

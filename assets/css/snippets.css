@@ -295,17 +295,17 @@
 
 .win-btn.fav[aria-pressed="true"] {
   color: var(--yellow-m);
-  background: #3a3420;
+  background: color-mix(in srgb, var(--yellow-m) 16%, var(--ed-bg));
 }
 
 .win-btn.run-btn {
-  border-color: #2f6b45;
-  background: #1d3527;
+  border-color: color-mix(in srgb, var(--green-m) 45%, var(--ed-bg));
+  background: color-mix(in srgb, var(--green-m) 14%, var(--ed-bg));
   color: var(--green-l);
 }
 
 .win-btn.run-btn:hover {
-  background: #25503a;
+  background: color-mix(in srgb, var(--green-m) 28%, var(--ed-bg));
 }
 
 .win-btn.reset-btn {
@@ -357,11 +357,11 @@
   user-select: none;
 }
 
-.win-src .tok-k { color: #c792ea; }
-.win-src .tok-s { color: #c3e88d; }
-.win-src .tok-n { color: #f78c6c; }
+.win-src .tok-k { color: var(--purple-l); }
+.win-src .tok-s { color: var(--green-l); }
+.win-src .tok-n { color: var(--orange-l); }
 .win-src .tok-c { color: #7a82a8; font-style: italic; }
-.win-src .tok-f { color: #82aaff; }
+.win-src .tok-f { color: var(--blue-l); }
 
 .win-src [data-part] {
   caret-color: #fff;
@@ -609,7 +609,7 @@
 
 .icard-btn.fav[aria-pressed="true"] {
   color: var(--orange);
-  background: #fff3bf;
+  background: var(--yellow-t);
 }
 
 /* each line is exactly one card line (24px), so the text and the code sit on the rules */
@@ -646,7 +646,7 @@
   color: #3b4a6b;
 }
 
-.icard-face .tok-k { color: #5f3dc4; }
+.icard-face .tok-k { color: var(--indigo); }
 .icard-face .tok-f { color: var(--blue); }
 .icard-face .tok-s { color: var(--green); }
 .icard-face .tok-n { color: var(--orange); }
@@ -723,7 +723,7 @@
 /* ---------- ▶ run on the card / in the code window ---------- */
 
 .run-btn {
-  background: #d3f9d8;
+  background: var(--green-t);
 }
 
 .icard-btn.run-btn:hover {

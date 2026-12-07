@@ -9,14 +9,14 @@
    * main = the paint, tint = a very light wash, ink = dark enough for text, light = felt-tip highlight.
    */
   const COLORS = {
-    orange: { main: '#ff7a1a', tint: '#ffebdc', ink: '#c2560b', light: '#ffc092' },
-    yellow: { main: '#ffc300', tint: '#fff6d6', ink: '#8a6a00', light: '#ffe385' },
-    green: { main: '#2ec45a', tint: '#e3f8e9', ink: '#17803a', light: '#9ee4b3' },
-    teal: { main: '#12b5a6', tint: '#dff6f3', ink: '#0b7a70', light: '#91ddd6' },
-    blue: { main: '#2e8fff', tint: '#e1eeff', ink: '#1a5fb8', light: '#9dcaff' },
-    indigo: { main: '#5b4cf0', tint: '#e8e5fe', ink: '#3a2db0', light: '#b2abf9' },
-    purple: { main: '#a13ee8', tint: '#f3e4fd', ink: '#6e1fa8', light: '#d4a5f5' },
-    pink: { main: '#f03c8c', tint: '#fde3ef', ink: '#a81e5c', light: '#f8a4c9' },
+    orange: { main: '#ff8a1f', tint: '#fff0e2', ink: '#ab5200', light: '#ffc48f' },
+    yellow: { main: '#ffc21a', tint: '#fff7e1', ink: '#8a6500', light: '#ffe08c' },
+    green: { main: '#22c55e', tint: '#e2f7ea', ink: '#157b3b', light: '#90e2ae' },
+    teal: { main: '#0fb8d4', tint: '#e0f6f9', ink: '#0a7688', light: '#87dcea' },
+    blue: { main: '#2e8fff', tint: '#e4f0ff', ink: '#0066db', light: '#96c7ff' },
+    indigo: { main: '#6a5cff', tint: '#eceaff', ink: '#5a4aff', light: '#b4aeff' },
+    purple: { main: '#a855f7', tint: '#f4e9fe', ink: '#932cf5', light: '#d4aafb' },
+    pink: { main: '#f03c8c', tint: '#fde6f0', ink: '#d01065', light: '#f89ec6' },
   };
   const COLOR_LIST = Object.values(COLORS);
 
