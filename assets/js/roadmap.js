@@ -7,7 +7,8 @@
 
   const { h, svg, store, t, addStrings, toast, downloadBlob, isoDate, humanDate, hashString, splatterDots, RAINBOW } = window.Rika;
   const DATA = window.ROADMAP;
-  const STORE_KEY = `rika-cheat-sheets:roadmap:${DATA.id}:v1`;
+  // v2: from here a first visit starts from my own path (the known list), so earlier saves start over too
+  const STORE_KEY = `rika-cheat-sheets:roadmap:${DATA.id}:v2`;
 
   addStrings({
     'rm.docTitle': 'Roadmap: frontend → fullstack · Rika cheat sheets',
@@ -76,7 +77,13 @@
   const validIds = new Set(allItems.map((item) => item.id));
   if (validIds.size !== allItems.length) console.warn('[roadmap] Duplicate id in roadmap-data.js.');
 
-  let done = new Set((store.get(STORE_KEY, null)?.done || []).filter((id) => validIds.has(id)));
+  // a first visit (nothing saved yet) starts from my own path; saved ticks and Reset replace it
+  const known = DATA.known || { topics: [], items: [] };
+  const knownIds = allItems
+    .map((item) => item.id)
+    .filter((id) => known.topics.includes(id.slice(0, id.lastIndexOf('.'))) || known.items.includes(id));
+  const saved = store.get(STORE_KEY, null);
+  let done = new Set((saved ? saved.done || [] : knownIds).filter((id) => validIds.has(id)));
   const save = () => store.set(STORE_KEY, { version: 1, done: [...done] });
 
   function tally(items) {

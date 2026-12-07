@@ -15,6 +15,28 @@
 window.ROADMAP = {
   id: 'frontend',
   title: 'Roadmap: frontend → fullstack',
+  /*
+   * What I already know: these come ticked on a first visit, so the page shows my own path.
+   * Whole topics by id, single items as "topic.key". A visitor's own ticks (or Reset) replace them.
+   */
+  known: {
+    topics: ['web', 'html', 'css', 'js', 'git', 'tools', 'ts', 'build', 'modern-css', 'browser',
+      'react-basics', 'hooks', 'angular', 'node', 'express', 'patterns'],
+    items: [
+      'pkg.npm', 'pkg.scripts', 'pkg.semver', 'pkg.yarn', 'pkg.bun',
+      'security.https', 'security.cors', 'security.xss',
+      'perf.lighthouse', 'perf.images', 'perf.aria',
+      'react-adv.context', 'react-adv.lazy', 'react-adv.errorb', 'react-adv.portals', 'react-adv.hoc',
+      'routing.react-router', 'routing.params',
+      'state.context', 'state.redux', 'state.mobx',
+      'data.fetch', 'data.loading',
+      'forms.controlled',
+      'ui.styling',
+      'testing.unit', 'testing.rtl', 'testing.e2e',
+      'fullstack.connect', 'fullstack.proxy', 'fullstack.docker',
+      'deploy.pages', 'deploy.env', 'deploy.ci',
+    ],
+  },
   stages: [
     {
       id: 'basics',

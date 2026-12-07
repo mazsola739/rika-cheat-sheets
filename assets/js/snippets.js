@@ -333,14 +333,13 @@
     const isFav = favorites.has(s.id);
     const [lead, more] = splitDescription(s.description);
     const hasBack = Boolean(s.example || more);
-    // the flip control is the folded bottom-right corner (dog-ear)
+    // the flip control: a plain small button in the bottom-right corner, like the card's other buttons
     const flipButton = (toBack) => h('button', {
       type: 'button',
-      class: 'dog-ear',
+      class: 'icard-btn icard-flip',
       'data-flip': toBack ? 'back' : 'front',
-      title: t(toBack ? 'sn.flipBack' : 'sn.flipFront'),
       'aria-label': t(toBack ? 'sn.flipBackAria' : 'sn.flipFrontAria', { name: s.fn }),
-    });
+    }, t(toBack ? 'sn.flipBack' : 'sn.flipFront'));
 
     const front = h('section', { class: 'icard-face icard-front' },
       h('header', { class: 'icard-head' },
