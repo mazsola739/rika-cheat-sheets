@@ -310,7 +310,7 @@
 }
 
 .win-btn.reset-btn {
-  border-style: dashed;
+  border-color: var(--ink-faint);
   color: var(--ed-muted);
 }
 
@@ -736,7 +736,7 @@
 }
 
 .reset-btn {
-  border-style: dashed;
+  border-color: var(--ink-faint);
   color: var(--ink-soft);
 }
 

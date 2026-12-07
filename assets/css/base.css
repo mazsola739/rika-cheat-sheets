@@ -72,13 +72,15 @@
 
   /* one box language for the whole site */
   --sh-card: 4px 5px 0 var(--shadow);
-  --sh-ink: 3px 3px 0 var(--ink);
-  --sh-ink-hover: 4px 4px 0 var(--ink);
-  --sh-ink-small: 2px 3px 0 var(--ink);
+  --sh-ink: 3px 4px 0 var(--shadow);
+  --sh-ink-hover: 4px 6px 0 var(--shadow);
+  --sh-ink-small: 2px 3px 0 var(--shadow);
   --sh-small: 2px 3px 0 var(--shadow);
 
-  --font-hand: "Nunito", "Segoe UI", system-ui, sans-serif;
-  --font-head: "Shantell Sans", "Segoe Print", system-ui, sans-serif;
+  /* plain type for the text and the controls; the handwriting is kept for the titles (and the pictures) */
+  --font-hand: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-head: var(--font-hand);
+  --font-title: "Shantell Sans", "Segoe Print", system-ui, sans-serif;
   --font-code: ui-monospace, "Cascadia Code", "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
 
   --r-card: 20px 8px 18px 10px / 10px 18px 8px 20px;
@@ -555,7 +557,7 @@ svg {
 .btn-ghost {
   background: transparent;
   box-shadow: none;
-  border-style: dashed;
+  border-color: var(--ink-faint);
   color: var(--ink-soft);
 }
 
@@ -1022,6 +1024,16 @@ kbd {
   a {
     text-decoration: none;
   }
+}
+
+/* ---------- handwriting only on the titles ----------
+ * Text, buttons, chips and labels are in the plain font; the headings, the highlighted words, the
+ * tape labels and the wheel keep the hand font. :root raises the specificity over the page files.
+ */
+:root :is(h1, h2, h3, h4),
+:root :is(.hl, .gh-tape, .kicker, .sheet-tab-title, .stage-title, .cat-group-title, .topic-title, .co-title, .side-brand, .end),
+:root .slice text {
+  font-family: var(--font-title);
 }
 
 /* ---------- phones: quieter type ----------

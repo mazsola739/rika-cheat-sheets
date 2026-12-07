@@ -26,7 +26,8 @@
     'cs.level.intermediate': 'Intermediate',
     'cs.level.advanced': 'Advanced',
     'cs.entries': '{n} lines · about {m} min',
-    'cs.interactive': 'clickable',
+    'cs.interactive': 'try it live',
+    'cs.interactiveHint': 'This sheet starts with a playground: click the settings and watch the CSS change.',
     'cs.open': 'Open →',
     'cs.back': '← All cheat sheets',
     'cs.print': 'Print / PDF',
@@ -111,7 +112,7 @@
       h('p', { class: 'sheet-intro' }, sheet.intro),
       h('p', { class: 'sheet-meta' },
         h('span', { class: `level level-${sheet.level}` }, t(`cs.level.${sheet.level}`)),
-        sheet.playground ? h('span', { class: 'sheet-play' }, `▶ ${t('cs.interactive')}`) : null,
+        sheet.playground ? h('span', { class: 'sheet-play', title: t('cs.interactiveHint') }, `▶ ${t('cs.interactive')}`) : null,
         h('span', {}, t('cs.entries', { n: countItems(sheet), m: minutes(sheet) }))),
       h('p', { class: 'sheet-tags' }, sheet.tags.map((tag) => h('span', {}, `#${tag}`))),
       h('span', { class: 'sheet-open' }, t('cs.open')));

@@ -156,7 +156,7 @@
     return m ? [m[1], m[2]] : [name];
   };
 
-  // dark label on a light base color (sunny yellow), white on the rest
+  // a light base color (the sunny yellow) is too pale under a white label
   const isLight = (hex) => {
     const n = parseInt(hex.slice(1), 16);
     return 0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255) > 170;
@@ -195,7 +195,6 @@
       const longest = Math.max(...lines.map((l) => l.length));
       const size = Math.min(narrow ? 30 : 24, 132 / (longest * 0.55));
       const flip = mid > 90 && mid < 270; // would be upside down at the bottom: flip it
-      const main = PAL[key].main;
       const [bx, by] = polar(R, mid);
       slices.append(svg('a', {
         class: `slice${key === activeGroup ? ' is-active' : ''}`,
@@ -209,7 +208,6 @@
         svg('path', { class: 's-out', d: sectorPath(R1, R, a0, a0 + STEP) }),
         svg('path', { class: 's-in', d: sectorPath(R0, R1, a0, a0 + STEP) }),
         svg('text', {
-          class: isLight(main) ? 'is-dark' : '',
           transform: `rotate(${f1(mid - 90)}) translate(${(R1 + R) / 2 - 8} 0) rotate(${flip ? -90 : 90})`,
           'text-anchor': 'middle',
           'dominant-baseline': 'central',
@@ -245,7 +243,9 @@
      */
     const stop = (offset, color) => svg('stop', { offset: String(offset), 'stop-color': color });
     const defs = svg('defs', {}, GROUP_KEYS.map((key) => {
-      const { main, ink } = PAL[key];
+      const { ink } = PAL[key];
+      // every slice label is white, so a light color (the sunny yellow) is deepened to a mustard first
+      const main = isLight(PAL[key].main) ? mixHex(PAL[key].main, ink, 0.3) : PAL[key].main;
       return svg('radialGradient', { id: `wg-out-${key}`, gradientUnits: 'userSpaceOnUse', cx: 0, cy: 0, r: R },
         stop((R1 / R).toFixed(3), mixHex(main, '#ffffff', 0.08)),
         stop(1, mixHex(main, ink, 0.22)));

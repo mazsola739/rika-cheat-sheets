@@ -829,5 +829,23 @@
     }
   });
 
+  // the Save & download panel folds up again on a click outside it, on Esc, and after a download
+  const saveMenu = document.querySelector('.save-menu');
+  if (saveMenu) {
+    document.addEventListener('click', (event) => {
+      if (saveMenu.open && !saveMenu.contains(event.target)) saveMenu.open = false;
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && saveMenu.open) {
+        saveMenu.open = false;
+        saveMenu.querySelector('summary').focus();
+      }
+    });
+    saveMenu.querySelector('.btns').addEventListener('click', (event) => {
+      const action = event.target.closest('button[data-action]')?.dataset.action;
+      if (action === 'png' || action === 'md' || action === 'json') saveMenu.open = false;
+    });
+  }
+
   render();
 })();
