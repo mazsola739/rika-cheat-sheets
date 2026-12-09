@@ -103,6 +103,11 @@ Fonts: [Nunito](https://fonts.google.com/specimen/Nunito),
 [Shantell Sans](https://fonts.google.com/specimen/Shantell+Sans) and, for the cheat sheet titles,
 [Big Shoulders Stencil Display](https://fonts.google.com/specimen/Big+Shoulders+Stencil+Display) (Google Fonts, OFL).
 
+## Support
+
+If these sheets made something click for you, you can [sponsor me](https://mazsola739.github.io/mazsola739/support/) 🦄
+(GitHub Sponsors). The more you know, the more colorful it gets.
+
 ## License
 
 The code is under the [MIT License](LICENSE). Snippets 1–127 stay under CC BY 4.0 (see above).

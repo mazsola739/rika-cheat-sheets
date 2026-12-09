@@ -87,6 +87,7 @@
     'footer.tagline': 'Rika cheat sheets · the more you know, the more colorful it gets',
     'footer.motto': 'The more you know, the more colorful it gets.',
     'footer.portfolio': 'Portfolio',
+    'footer.support': 'Sponsor me',
     'contact.title': 'Drop me a line',
     'contact.lead': 'A question, an idea or just a hello – my inbox isn’t picky.',
     'contact.name': 'Name',
